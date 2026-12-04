@@ -1,0 +1,39 @@
+{
+  "name": "훈수장기 — 두면서 배우는 장기",
+  "short_name": "훈수장기",
+  "description": "훈수를 받으며 두는 장기. 포진 배우기, 기물 익히기, 키즈 모드(미니 장기·오늘의 미션)까지 인터넷 없이 돌아가요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ece7da",
+  "theme_color": "#ece7da",
+  "categories": [
+    "games",
+    "education",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
