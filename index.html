@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RiuDSpXpsQde2nfryY9j6FTl0exdq5QaHihx0oWYtYA='; style-src 'sha256-qQ2R+B3yQSNeq4Q1PEjQlCxVonhV1fuQjGCejcHf8c0='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ovlLBsE3VfHXyBnxD5eSeF8Po8V6tHdITDA7Qp+Rtak='; style-src 'sha256-0LpTJCzpwK4G//Kw2eknWAWYKQVmCJ/3lFtD7aTVJfw='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -284,7 +284,6 @@ select { width: 100%; padding: 9px 10px; border-radius: var(--r-sm); border: 1.5
   .tabs { width: 100%; justify-content: space-between; }
   .tab { flex: 1; }
   .controls { grid-template-columns: 1fr 1fr 1fr; }
-  .controls .btn-quiet { grid-column: 1 / -1; min-height: 38px; }
   .field { grid-template-columns: 1fr; gap: 4px; }
   .note { margin-left: 0; }
   .sheet-actions .btn { flex: 1; min-width: 0; }
@@ -381,9 +380,7 @@ body.kid .strip { font-size: 17px; min-height: 58px; font-weight: 600; }
 body.kid .bar { min-height: 50px; }
 body.kid .bar-name { font-size: 17px; }
 body.kid .log { display: none; }
-body.kid .brand p { display: none; }
 .strip-pill { flex: none; background: var(--ink); color: #fbf6ea; border-radius: 999px; padding: 3px 11px; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
-#settings.locked summary h2::after { content: " · 잠금"; font: 700 14px var(--sans); color: var(--ink-3); }
 #settings .set-body > .coach { padding: 12px; background: var(--paper-3); }
 
 .kid-panel { background: #fff7e2; border-color: #ecd7a6; }
@@ -558,6 +555,22 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
 .lesson-btn[aria-current="true"] { box-shadow: 0 4px 0 #000; }
 .btn-ink { box-shadow: 0 3px 0 #000; }
 .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+.btn { border-radius: 999px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-soft { background: #efe6d3; color: var(--ink); border: 2px solid #efe6d3; box-shadow: 0 3px 0 var(--line); }
+.btn-soft:hover:not(:disabled) { background: #e8dcc3; }
+.pb-ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.controls .btn { min-height: 54px; font-size: 16px; padding: 8px 10px; }
+.brand p b { color: var(--ink); font-weight: 800; }
+.settings summary { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.settings summary::before { content: none; }
+.set-ic { width: 60px; height: 60px; display: grid; place-items: center; border: 2px solid #c9b58e; background: linear-gradient(#e6d8bb, #e6d8bb) center / 2px 100% no-repeat, linear-gradient(#e6d8bb, #e6d8bb) center / 100% 2px no-repeat, var(--paper-3); }
+.set-ic svg { width: 34px; height: 34px; fill: var(--paper-3); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.set-txt { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.set-txt h2 { font: 900 19px/1.3 var(--sans); }
+.sum-desc { font-size: 13px; font-weight: 700; color: var(--ink-2); margin: 1px 0 6px; }
+.set-txt .sum-note { display: inline-block; background: #efe6d3; color: var(--ink); border-radius: 999px; padding: 2px 11px; font-size: 12px; font-weight: 800; }
+.settings[open] .sum-note { display: none; }
 @media (max-width: 640px) {
   .hd-stat { flex-basis: 100%; }
   .hd-next { flex: 1; min-width: 0; }
@@ -571,7 +584,7 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
     <button class="hd-av" id="hd-av" type="button" aria-label="내 캐릭터 보기"></button>
     <div>
       <h1><b id="hd-name"></b>장기랑 놀자!</h1>
-      <p>훈수장기 · 두면서 배우는 장기</p>
+      <p><b>훈수장기</b> · 두면서 배우는 장기</p>
     </div>
   </div>
   <div class="hd-stat">
@@ -605,6 +618,11 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
     </div>
 
     <aside class="panel">
+      <div class="controls">
+        <button class="btn btn-soft" id="btn-undo" type="button"><svg class="pb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>무르기</button>
+        <button class="btn btn-ink" id="btn-hint" type="button"><svg class="pb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>힌트</button>
+        <button class="btn btn-line" id="btn-new" type="button"><svg class="pb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>다시 두기</button>
+      </div>
       <section class="card kid-panel" id="kid-panel" aria-labelledby="kid-h" hidden>
         <div class="card-head"><h2 id="kid-h">오늘의 미션</h2><button type="button" class="link" id="kid-stk">스티커 0장</button></div>
         <ul id="mission-list" class="missions"></ul>
@@ -623,15 +641,8 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
         <div class="field freq"><span class="lbl">훈수 카드</span><div class="seg" id="set-freq" role="group" aria-label="훈수 카드 빈도"></div></div>
       </section>
 
-      <div class="controls">
-        <button class="btn btn-ink" id="btn-undo" type="button">무르기</button>
-        <button class="btn btn-ink" id="btn-hint" type="button">힌트</button>
-        <button class="btn btn-line" id="btn-new" type="button">다시 두기</button>
-        <button class="btn btn-quiet" id="btn-resign" type="button">기권</button>
-      </div>
-
       <details class="card settings" id="settings">
-        <summary><h2 id="settings-title">대국 설정</h2><span class="sum-note" id="settings-note">상대·수준·차림·포진 연습</span></summary>
+        <summary><span class="set-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 4.3c.4-1.8 3-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.9.5 1.9 3 0 3.5a1.7 1.7 0 0 0-1 2.6c.9 1.5-.9 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.4 1.9-3 1.9-3.4 0a1.7 1.7 0 0 0-2.6-1c-1.5.9-3.3-.9-2.4-2.4a1.7 1.7 0 0 0-1-2.6c-1.9-.4-1.9-3 0-3.4a1.7 1.7 0 0 0 1-2.6c-.9-1.5.9-3.3 2.4-2.4 1 .6 2.3.1 2.6-1.1z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="set-txt"><h2 id="settings-title">대국 설정</h2><span class="sum-desc" id="settings-desc"></span><span class="sum-note" id="settings-note"></span></span></summary>
         <div class="set-body">
           <div class="field"><span class="lbl">상대</span><div class="seg" id="set-mode"></div></div>
           <div id="ai-only">
@@ -3354,10 +3365,11 @@ const Kid = (() => {
     $('#t-mini').hidden = !kid;
     // 키즈 모드에서는 훈수 설정을 부모님 설정 안으로
     const coach = $('#coach-card');
-    if (kid) $('#settings .set-body').prepend(coach); else $('.panel').prepend(coach);
+    if (kid) $('#settings .set-body').prepend(coach); else $('.panel .controls').after(coach);
     $('#kid-panel').hidden = !kid;
     $('#settings-title').textContent = kid ? '부모님 설정' : '대국 설정';
-    $('#settings-note').textContent = kid ? '잠겨 있어요 · 훈수·AI 수준·대국 길이·소리·놀이 시간' : '상대·수준·차림·포진 연습';
+    $('#settings-desc').textContent = kid ? '훈수 · AI 수준 · 대국 길이 · 소리 · 놀이 시간' : '상대 · 수준 · 차림 · 포진 연습';
+    $('#settings-note').textContent = kid ? '잠금 · 부모님 확인' : '눌러서 열기';
     $('#settings').classList.toggle('locked', kid);
     Sound.set(S.sfx); Voice.set(S.voice);
     if (!kid) { setFocus(false); if (curTab === 'mini') openTab('play'); }
@@ -3551,7 +3563,6 @@ const Kid = (() => {
     else stText.textContent = G.busy ? '잠깐만요…' : '';
     $('#btn-undo').disabled = $('#fb-undo').disabled = !G.hist.length || G.thinking;
     $('#btn-hint').disabled = $('#fb-hint').disabled = !!G.over || G.busy || !isHuman(pos.side);
-    $('#btn-resign').disabled = !!G.over;
     renderMoves();
   }
 
@@ -3875,15 +3886,6 @@ const Kid = (() => {
     if (r === 'play') humanMove(res.move); else render();
   }
 
-  async function resign() {
-    if (G.over) return;
-    const r = await Sheet.show({ kicker: '기권', seal: '旗', title: '정말 기권할까요?', expr: 'worry', lines: ['기권하면 이번 대국은 지는 것으로 끝나요.'], actions: [{ id: 'no', label: '계속 두기', primary: kidMode() }, { id: 'yes', label: '기권하기', primary: !kidMode() }] });
-    if (r !== 'yes') return;
-    const loser = S.mode === 'ai' ? S.mySide : G.pos.side;
-    G.over = { winner: -loser, reason: '기권' };
-    showOver();
-  }
-
   /* ---- 기록 ---- */
   function logTip(t) {
     if (t.sev < 8) return;
@@ -3979,7 +3981,6 @@ const Kid = (() => {
     $('#kid-stk').onclick = () => openTab('me');
     $('#fb-undo').onclick = undo; $('#fb-hint').onclick = hint; $('#fb-exit').onclick = () => setFocus(false);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('focus') && !Sheet.open) setFocus(false); });
-    $('#btn-resign').onclick = resign;
     $('#btn-start').onclick = () => { newGame(); $('#settings').open = false; toast('새 대국을 시작했어요.'); };
     $('#btn-score').onclick = async () => {
       if (G.over || !G.hist.length) return;
