@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ovlLBsE3VfHXyBnxD5eSeF8Po8V6tHdITDA7Qp+Rtak='; style-src 'sha256-0LpTJCzpwK4G//Kw2eknWAWYKQVmCJ/3lFtD7aTVJfw='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3+QooxRweZb02fb+BOoKE3zy1br5sFIElhQfg/myka0='; style-src 'sha256-B2TM052yPK5PcPpczN5gcGipbg4TijUW1ubN9VbUMSo='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -529,7 +529,13 @@ body.focus .board-svg { touch-action: none; }
 body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 95, 60, .07) 1px, transparent 1px); background-size: 22px 22px; }
 .brand { flex: 1 1 auto; min-width: 0; }
 .hd-av { flex: none; width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 3px solid var(--paper-3); background: #ffe7a8; box-shadow: 0 0 0 2px var(--line); display: grid; place-items: center; overflow: hidden; }
-.hd-av svg { display: block; }
+.hd-av { position: relative; overflow: visible; }
+.hd-face { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; }
+.hd-face svg { display: block; }
+.hd-pen { position: absolute; right: -6px; bottom: -5px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); border: 2px solid var(--paper-3); display: grid; place-items: center; }
+.hd-pen svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hd-dot { position: absolute; right: -5px; top: -4px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: #d92d20; color: #fff; border: 2px solid var(--paper-3); font: 800 11px/16px var(--sans); text-align: center; }
+.me-back { justify-self: start; }
 .brand h1 { font: 800 23px/1.2 var(--sans); letter-spacing: -0.02em; }
 .brand p { font-weight: 700; }
 .hd-stat { display: flex; gap: 8px; align-items: stretch; }
@@ -581,7 +587,7 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
 <body>
 <header class="top">
   <div class="brand">
-    <button class="hd-av" id="hd-av" type="button" aria-label="내 캐릭터 보기"></button>
+    <button class="hd-av" id="hd-av" type="button" aria-label="내 캐릭터 보기"><span class="hd-face" id="hd-face"></span><span class="hd-dot" id="hd-dot" aria-hidden="true" hidden></span><span class="hd-pen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg></span></button>
     <div>
       <h1><b id="hd-name"></b>장기랑 놀자!</h1>
       <p><b>훈수장기</b> · 두면서 배우는 장기</p>
@@ -597,7 +603,7 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
     <button class="tab" role="tab" id="t-mini" data-tab="mini" data-kid="미니 장기" data-adult="미니 장기" aria-controls="tab-mini" aria-selected="false" tabindex="-1" hidden>미니 장기</button>
     <button class="tab" role="tab" id="t-learn" data-tab="learn" data-kid="포진" data-adult="포진 배우기" aria-controls="tab-learn" aria-selected="false" tabindex="-1">포진 배우기</button>
     <button class="tab" role="tab" id="t-pieces" data-tab="pieces" data-kid="기물" data-adult="기물 익히기" aria-controls="tab-pieces" aria-selected="false" tabindex="-1">기물 익히기</button>
-    <button class="tab" role="tab" id="t-me" data-tab="me" data-kid="캐릭터" data-adult="캐릭터" aria-controls="tab-me" aria-selected="false" tabindex="-1">캐릭터</button>
+    <button class="tab" role="tab" id="t-me" data-tab="me" data-kid="캐릭터" data-adult="캐릭터" aria-controls="tab-me" aria-selected="false" tabindex="-1" hidden>캐릭터</button>
   </nav>
 </header>
 
@@ -735,7 +741,8 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
   </section>
 
   <!-- 캐릭터 -->
-  <section id="tab-me" class="me" role="tabpanel" aria-labelledby="t-me" hidden>
+  <section id="tab-me" class="me" role="tabpanel" aria-label="내 캐릭터" hidden>
+    <button class="btn btn-line me-back" id="me-back" type="button">← 대국으로</button>
     <div class="me-col">
       <section class="card me-card" id="me-card" aria-label="내 캐릭터"></section>
       <section class="card me-edit" id="me-edit" aria-label="캐릭터 꾸미기" hidden></section>
@@ -3332,6 +3339,7 @@ const Kid = (() => {
       host.append(h('li', { class: m.done ? 'done' : '' }, h('span', { class: 'm-check', 'aria-hidden': 'true' }, m.done ? '✓' : ''), h('span', { class: 'm-text' }, def.text), m.done ? h('span', { class: 'm-done' }, '스티커!') : pips));
     }
     $('#kid-stk').textContent = `스티커 ${Kid.stickerTotal(c)}장`;
+    paintAvDot();
   }
 
   /* ---------- 탭 ---------- */
@@ -3344,7 +3352,7 @@ const Kid = (() => {
     if (name === 'learn') Learn.init();
     if (name === 'pieces') Pieces.init();
     if (name === 'mini') Mini.init();
-    if (name === 'me') Me.paint();
+    if (name === 'me') { Me.paint(); paintAvDot(true); }
     if (name !== 'play') setFocus(false);
     if (Sheet.open && name !== 'play') Sheet.close('tab');
   }
@@ -3495,10 +3503,22 @@ const Kid = (() => {
     kids.forEach((k, i) => { k.style.marginLeft = i ? -ov + 'px' : '0'; });
   }
   addEventListener('resize', () => document.querySelectorAll('.bar-tray').forEach(fitTray));
+  // 캐릭터 탭이 없으니, 캐릭터 화면에서 아직 못 본 스티커·배지 수를 얼굴에 빨간 점으로
+  let seen = store.get('hunsu.seen.v1', {});
+  if (!seen || typeof seen !== 'object' || Array.isArray(seen)) seen = {};
+  const gotCount = c => Kid.stickerTotal(c) + Object.keys(c.badges || {}).length;
+  function paintAvDot(markSeen) {
+    const c = cur(), n = gotCount(c);
+    if (markSeen || !Number.isInteger(seen[c.id])) { seen[c.id] = n; store.set('hunsu.seen.v1', seen); }
+    const fresh = Math.max(0, n - seen[c.id]), dot = $('#hd-dot');
+    dot.hidden = !fresh; dot.textContent = fresh > 9 ? '9+' : String(fresh);
+    $('#hd-av').setAttribute('aria-label', fresh ? `내 캐릭터 보기 · 새 스티커와 배지 ${fresh}개` : '내 캐릭터 보기');
+  }
   // 머리글: 캐릭터 얼굴 · 이름 · 다음 급수까지 · 급수 (한자랑 놀자와 같은 틀)
   function paintHeader() {
-    const c = cur(), R = c.rank, av = $('#hd-av');
-    clear(av); av.append(avatar(c, 50, G.expr || 'smile'));
+    const c = cur(), R = c.rank, face = $('#hd-face');
+    clear(face); face.append(avatar(c, 50, G.expr || 'smile'));
+    paintAvDot();
     $('#hd-name').textContent = c.name ? c.name + ', ' : '';
     const nx = $('#hd-next'); clear(nx);
     if (R.r < RANK_MAX) {
@@ -4907,6 +4927,7 @@ const Kid = (() => {
   Rest.check();
   $('#bar-bot .bar-chip').addEventListener('click', () => { if (S.mode === 'ai') openTab('me'); });
   $('#hd-av').addEventListener('click', () => openTab('me'));
+  $('#me-back').addEventListener('click', () => { openTab('play'); scrollTo(0, 0); });
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     let hadSW = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
