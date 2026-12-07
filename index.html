@@ -2,17 +2,17 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RcZD3zxn0ssRZf+0/cIj1ok9AZaet2y0U0vrQq0mt7c='; style-src 'sha256-IdugYDYlddRkrq+brqcl76sf3rrqmfH3jMMrlb8dUbk='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RiuDSpXpsQde2nfryY9j6FTl0exdq5QaHihx0oWYtYA='; style-src 'sha256-qQ2R+B3yQSNeq4Q1PEjQlCxVonhV1fuQjGCejcHf8c0='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ece7da">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="훈수장기">
+<meta name="apple-mobile-web-app-title" content="장기랑 놀자">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>훈수장기 — 두면서 배우는 장기</title>
+<title>장기랑 놀자! — 훈수장기</title>
 <style>
 :root {
   --paper: #ece7da;
@@ -527,17 +527,57 @@ body.focus .board-svg { touch-action: none; }
   .pz-st { font-size: 12px; }
 }
 
+
+/* ===== 시리즈 모양: 한자랑 놀자와 같은 틀, 장기만의 베이지·먹색 ===== */
+body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 95, 60, .07) 1px, transparent 1px); background-size: 22px 22px; }
+.brand { flex: 1 1 auto; min-width: 0; }
+.hd-av { flex: none; width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 3px solid var(--paper-3); background: #ffe7a8; box-shadow: 0 0 0 2px var(--line); display: grid; place-items: center; overflow: hidden; }
+.hd-av svg { display: block; }
+.brand h1 { font: 800 23px/1.2 var(--sans); letter-spacing: -0.02em; }
+.brand p { font-weight: 700; }
+.hd-stat { display: flex; gap: 8px; align-items: stretch; }
+.hd-next, .tl-mini { display: flex; align-items: center; gap: 8px; background: var(--paper-3); border: 2px solid var(--line); border-radius: 16px; box-shadow: 0 4px 0 var(--line); padding: 6px 12px; font-weight: 800; font-size: 14px; white-space: nowrap; }
+.tl-mini { margin-left: 0; padding: 4px 12px 4px 6px; }
+.tl-mini.low { box-shadow: 0 4px 0 #e2b26a; }
+.hd-next .bar-pips i { width: 10px; height: 10px; border: 2px solid var(--ink); }
+.hd-next .bar-pips i.on { background: var(--ink); }
+.hd-rank { display: grid; place-items: center; align-content: center; min-width: 74px; padding: 4px 12px; border-radius: 16px; background: var(--ink); color: #fbf6ea; box-shadow: 0 4px 0 #000; line-height: 1.05; text-align: center; }
+.hd-rank b { font-size: 21px; font-weight: 900; }
+.hd-rank small { font-size: 11px; font-weight: 700; }
+.tabs { flex-basis: 100%; background: none; padding: 0; gap: 6px; }
+.tab { flex: 1 1 0; padding: 7px 6px; background: var(--paper-3); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line); font-weight: 800; white-space: nowrap; }
+.tab[aria-selected="true"] { border-color: var(--ink); box-shadow: 0 3px 0 #000; }
+.card, .strip { background: var(--paper-3); border: 2px solid var(--line); border-radius: 18px; box-shadow: 0 4px 0 var(--line); }
+.bar { background: var(--paper-3); border: 2px solid var(--line); border-radius: 16px; box-shadow: 0 4px 0 var(--line); }
+.bar.turn { background: var(--paper-3); border-color: var(--ink); box-shadow: 0 4px 0 var(--ink); }
+.bar-state:not(:empty) { background: #efe6d3; color: var(--ink); border-radius: 999px; padding: 1px 10px; font-weight: 800; font-size: 13px; }
+.bar-state.check:not(:empty) { background: #fde4e2; color: var(--danger); }
+.btn-line { border-width: 2px; box-shadow: 0 3px 0 var(--line); }
+.lesson-btn, .me-num, .sheet-card { border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); background: var(--paper-3); }
+.lesson-btn { border-radius: 16px; }
+.lesson-btn[aria-current="true"] { box-shadow: 0 4px 0 #000; }
+.btn-ink { box-shadow: 0 3px 0 #000; }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+@media (max-width: 640px) {
+  .hd-stat { flex-basis: 100%; }
+  .hd-next { flex: 1; min-width: 0; }
+  .tab { font-size: 14px; }
+}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <span class="seal" aria-hidden="true">訓</span>
+    <button class="hd-av" id="hd-av" type="button" aria-label="내 캐릭터 보기"></button>
     <div>
-      <h1>훈수장기</h1>
-      <p>두면서 배우는 장기 · 인터넷 없이 돌아가요</p>
+      <h1><b id="hd-name"></b>장기랑 놀자!</h1>
+      <p>훈수장기 · 두면서 배우는 장기</p>
     </div>
+  </div>
+  <div class="hd-stat">
+    <div class="hd-next" id="hd-next"></div>
     <div class="tl-mini" id="tl-mini" role="timer" aria-label="남은 놀이 시간" hidden></div>
+    <div class="hd-rank" id="hd-rank"></div>
   </div>
   <nav class="tabs" role="tablist" aria-label="메뉴">
     <button class="tab" role="tab" id="t-play" data-tab="play" data-kid="대국" data-adult="대국" aria-controls="tab-play" aria-selected="true">대국</button>
@@ -3421,7 +3461,7 @@ const Kid = (() => {
 
   function sideLabel(side) {
     if (S.mode === 'pvp') return side === CHO ? '초' : '한';
-    return side === S.mySide ? `${cur().name} · ${rankName(cur().rank.r)}` : `AI · ${J.AI_LEVELS[S.aiLevel].name}`;
+    return side === S.mySide ? cur().name : `AI · ${J.AI_LEVELS[S.aiLevel].name}`;
   }
   // 이 편이 잡은 상대 기물을 잡은 순서대로 바에 그림
   function drawTray(tray, side) {
@@ -3443,7 +3483,22 @@ const Kid = (() => {
     kids.forEach((k, i) => { k.style.marginLeft = i ? -ov + 'px' : '0'; });
   }
   addEventListener('resize', () => document.querySelectorAll('.bar-tray').forEach(fitTray));
+  // 머리글: 캐릭터 얼굴 · 이름 · 다음 급수까지 · 급수 (한자랑 놀자와 같은 틀)
+  function paintHeader() {
+    const c = cur(), R = c.rank, av = $('#hd-av');
+    clear(av); av.append(avatar(c, 50, G.expr || 'smile'));
+    $('#hd-name').textContent = c.name ? c.name + ', ' : '';
+    const nx = $('#hd-next'); clear(nx);
+    if (R.r < RANK_MAX) {
+      const n = rankNeed(R.r), pips = h('span', { class: 'bar-pips', role: 'img', 'aria-label': `다음 급수까지 ${n - R.p}번 더 이기면 돼요` });
+      for (let i = 0; i < n; i++) pips.append(h('i', { class: i < R.p ? 'on' : '' }));
+      nx.append(h('span', null, '다음 급수까지'), pips);
+    } else nx.append(h('span', null, '가장 높은 단이에요'));
+    const rk = $('#hd-rank'); clear(rk);
+    rk.append(h('b', null, rankName(R.r)), h('small', null, '두는 중'));
+  }
   function updatePanels(gi) {
+    paintHeader();
     const pos = G.pos, top = -bottomSide(), bot = bottomSide();
     for (const [el, side] of [[$('#bar-top'), top], [$('#bar-bot'), bot]]) {
       el.dataset.side = side === CHO ? 'cho' : 'han';
@@ -3452,14 +3507,6 @@ const Kid = (() => {
       if (S.mode === 'ai' && side === S.mySide) { clear(chip); chip.append(avatar(cur(), 34, G.expr)); chip.classList.add('has-av'); chip.title = '내 캐릭터 보기'; }
       else { chip.classList.remove('has-av'); chip.textContent = side === CHO ? '초' : '한'; chip.title = ''; }
       $('.bar-name', el).textContent = sideLabel(side);
-      const pips = $('.bar-pips', el); clear(pips);
-      const R = cur().rank;
-      if (S.mode === 'ai' && side === S.mySide && R.r < RANK_MAX) {
-        const n = rankNeed(R.r);
-        for (let i = 0; i < n; i++) pips.append(h('i', { class: i < R.p ? 'on' : '' }));
-        pips.setAttribute('aria-label', `다음 급수까지 ${n - R.p}번 더 이기면 돼요`);
-        pips.title = pips.getAttribute('aria-label');
-      }
       const sc = pos.score(side);
       $('.bar-score', el).textContent = (Number.isInteger(sc) ? sc : sc.toFixed(1)) + '점';
       drawTray($('.bar-tray', el), side);
@@ -4858,6 +4905,7 @@ const Kid = (() => {
   initPlay();
   Rest.check();
   $('#bar-bot .bar-chip').addEventListener('click', () => { if (S.mode === 'ai') openTab('me'); });
+  $('#hd-av').addEventListener('click', () => openTab('me'));
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     let hadSW = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
