@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q0dsMYIyrUzAwBGl0lp1gFQcwa7xbhWfM2LtAIjxzAs='; style-src 'sha256-OGCOCBZECcEoxmVBLyY4b4FwK70a9h1gkHozLhqH0Q8='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RcZD3zxn0ssRZf+0/cIj1ok9AZaet2y0U0vrQq0mt7c='; style-src 'sha256-IdugYDYlddRkrq+brqcl76sf3rrqmfH3jMMrlb8dUbk='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -81,7 +81,12 @@ main { max-width: 1080px; margin: 0 auto; padding: 4px clamp(8px, 3vw, 28px) 120
 .bar-score { font-weight: 700; font-variant-numeric: tabular-nums; }
 .bar[data-side="han"] .bar-score { color: var(--han); }
 .bar[data-side="cho"] .bar-score { color: var(--cho); }
-.bar-state { margin-left: auto; font-size: 14px; color: var(--ink-2); }
+.bar-state { font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+/* 잡은 기물: 잡은 순서대로, 자리가 모자라면 겹쳐 쌓기 */
+.bar-tray { margin-left: auto; flex: 1 1 0; width: 0; min-width: 0; display: flex; align-items: center; justify-content: flex-end; }
+.bar-tray .mini-pc { position: relative; }
+.bar-tray .mini-pc.fresh { animation: tray-pop .38s cubic-bezier(.2, 1.5, .4, 1) .25s both; }
+@keyframes tray-pop { from { transform: scale(0); } to { transform: scale(1); } }
 .bar-state.check { color: var(--danger); font-weight: 800; }
 .bar-state.thinking::after { content: ""; display: inline-block; width: 1.4em; text-align: left; animation: dots 1.2s steps(4, end) infinite; }
 @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
@@ -424,6 +429,19 @@ body.kid .brand p { display: none; }
 .rest-card h2 { font-size: 30px; }
 .rest-card p { margin: 0; font-size: 18px; color: var(--ink-2); }
 .rest-card .btn { margin-top: 6px; }
+.rest-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+/* 한 번에 놀 시간 (빨간 판이 줄어드는 타이머) */
+.brand { flex: 1 1 auto; }
+.tl-mini { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; background: var(--paper-3); border: 2px solid var(--line); border-radius: 16px; padding: 3px 12px 3px 5px; font-weight: 800; font-size: 15px; white-space: nowrap; }
+.tl-mini.low { border-color: #e2b26a; background: #fff6e2; color: #6a4a12; }
+.tl-mini svg, .tl-dial svg { display: block; }
+.tl-set { display: grid; justify-items: center; gap: 8px; }
+.tl-dial { width: 220px; height: 220px; touch-action: none; cursor: grab; border-radius: 34px; }
+.tl-dial:focus-visible { outline: 3px solid #1f5fa8; outline-offset: 3px; }
+.tl-dial.off { opacity: .45; }
+.tl-big { margin: 0; font-size: 22px; font-weight: 800; }
+.tl-big b { color: #e0362c; }
 
 /* 큰 판 */
 .focus-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
@@ -519,6 +537,7 @@ body.focus .board-svg { touch-action: none; }
       <h1>훈수장기</h1>
       <p>두면서 배우는 장기 · 인터넷 없이 돌아가요</p>
     </div>
+    <div class="tl-mini" id="tl-mini" role="timer" aria-label="남은 놀이 시간" hidden></div>
   </div>
   <nav class="tabs" role="tablist" aria-label="메뉴">
     <button class="tab" role="tab" id="t-play" data-tab="play" data-kid="대국" data-adult="대국" aria-controls="tab-play" aria-selected="true">대국</button>
@@ -533,9 +552,9 @@ body.focus .board-svg { touch-action: none; }
   <!-- 대국 -->
   <section id="tab-play" class="play" role="tabpanel" aria-labelledby="t-play">
     <div class="board-col">
-      <div class="bar" id="bar-top"><span class="bar-chip"></span><span class="bar-name"></span><span class="bar-pips"></span><span class="bar-score"></span><span class="bar-state" aria-live="polite"></span></div>
+      <div class="bar" id="bar-top"><span class="bar-chip"></span><span class="bar-name"></span><span class="bar-pips"></span><span class="bar-score"></span><span class="bar-state" aria-live="polite"></span><span class="bar-tray" role="img"></span></div>
       <div class="board-wrap" id="board-host"></div>
-      <div class="bar" id="bar-bot"><span class="bar-chip"></span><span class="bar-name"></span><span class="bar-pips"></span><span class="bar-score"></span><span class="bar-state" aria-live="polite"></span></div>
+      <div class="bar" id="bar-bot"><span class="bar-chip"></span><span class="bar-name"></span><span class="bar-pips"></span><span class="bar-score"></span><span class="bar-state" aria-live="polite"></span><span class="bar-tray" role="img"></span></div>
       <div class="evalbar" id="evalbar" hidden><div class="eval-track"><div class="eval-fill" id="eval-fill"></div></div><span id="eval-text"></span></div>
       <div class="strip" id="strip" aria-live="polite"><span class="strip-pill" id="strip-pill" hidden></span><span id="strip-text"></span><button class="btn btn-line btn-sm" id="strip-btn" type="button" hidden>보기</button></div>
       <div class="focus-bar" id="focus-bar" hidden>
@@ -592,7 +611,7 @@ body.focus .board-svg { touch-action: none; }
           <p class="note" id="voice-note"></p>
           <div class="field"><span class="lbl">소리</span><div class="seg" id="set-sfx"></div></div>
           <div id="kid-only">
-            <div class="field"><span class="lbl">하루 놀이</span><div class="seg seg6" id="set-rest"></div></div>
+            <div class="field"><span class="lbl">놀이 시간</span><div id="set-rest"></div></div>
             <p class="note" id="rest-note"></p>
           </div>
           <div class="set-actions">
@@ -693,9 +712,9 @@ body.focus .board-svg { touch-action: none; }
 <div class="rest" id="rest" role="dialog" aria-modal="true" aria-labelledby="rest-title" hidden>
   <div class="rest-card">
     <div id="rest-av" class="rest-av"></div>
-    <h2 id="rest-title">오늘은 여기까지!</h2>
+    <h2 id="rest-title">이제 쉬는 시간!</h2>
     <p id="rest-text"></p>
-    <button class="btn btn-line" id="rest-btn" type="button">부모님 확인</button>
+    <div class="rest-btns"><button class="btn btn-line" id="rest-btn" type="button">부모님: 더 놀기</button></div>
   </div>
 </div>
 <div class="pop" id="pop" role="status" hidden></div>
@@ -2224,7 +2243,7 @@ const Profile = (() => {
     return o;
   }
   // 설정: 정해진 이름·모양만 남김 (값의 뜻은 화면 쪽에서 다시 확인)
-  const PREF_KEYS = { mode: 's', aiLevel: 'n', mySide: 'n', myCharim: 's', oppCharim: 's', goal: 's', bikjang: 's', glyph: 's', coach: 'a', freq: 'n', gameLen: 'n', voice: 'b', sfx: 'b', restMin: 'n', pawnLv: 'n' };
+  const PREF_KEYS = { mode: 's', aiLevel: 'n', mySide: 'n', myCharim: 's', oppCharim: 's', goal: 's', bikjang: 's', glyph: 's', coach: 'a', freq: 'n', gameLen: 'n', voice: 'b', sfx: 'b', restMin: 'n', restMode: 's', pawnLv: 'n' };
   function cleanPrefs(p) {
     if (!p || typeof p !== 'object' || Array.isArray(p)) return null;
     const o = {};
@@ -2738,9 +2757,8 @@ const Kid = (() => {
 
   /* ---------- 설정 (키즈/성인 기본값이 다름) ---------- */
   const BASE = { mode: 'ai', mySide: CHO, myCharim: '마상마상', oppCharim: 'random', goal: '', bikjang: 'off', pawnLv: 0 };
-  const KID_DEF = { ...BASE, aiLevel: 0, coach: [1, 2], freq: 1, glyph: 'pic', gameLen: 20, voice: true, sfx: true, restMin: 30 };
-  const ADULT_DEF = { ...BASE, aiLevel: 1, coach: [], freq: 0, glyph: 'hanja', gameLen: 0, voice: false, sfx: false, restMin: 0 };
-  const REST_OPTS = [0, 20, 30, 45, 60, 90];
+  const KID_DEF = { ...BASE, aiLevel: 0, coach: [1, 2], freq: 1, glyph: 'pic', gameLen: 20, voice: true, sfx: true, restMin: 30, restMode: 'rest' };
+  const ADULT_DEF = { ...BASE, aiLevel: 1, coach: [], freq: 0, glyph: 'hanja', gameLen: 0, voice: false, sfx: false, restMin: 0, restMode: 'rest' };
   function validPrefs(s, kid) {
     const o = { ...(kid ? KID_DEF : ADULT_DEF), coach: [...(kid ? KID_DEF : ADULT_DEF).coach] };
     s = s && typeof s === 'object' ? s : {};
@@ -2757,7 +2775,8 @@ const Kid = (() => {
     if ([0, 20, 30].includes(s.gameLen)) o.gameLen = s.gameLen;
     if (typeof s.voice === 'boolean') o.voice = s.voice;
     if (typeof s.sfx === 'boolean') o.sfx = s.sfx;
-    if (REST_OPTS.includes(s.restMin)) o.restMin = s.restMin;
+    if (Number.isInteger(s.restMin) && s.restMin >= 0) o.restMin = Math.min(60, s.restMin - s.restMin % 5); // 예전 90분 → 60분
+    if (['rest', 'tell'].includes(s.restMode)) o.restMode = s.restMode;
     if ([0, 1].includes(s.pawnLv)) o.pawnLv = s.pawnLv;
     return o;
   }
@@ -3404,6 +3423,26 @@ const Kid = (() => {
     if (S.mode === 'pvp') return side === CHO ? '초' : '한';
     return side === S.mySide ? `${cur().name} · ${rankName(cur().rank.r)}` : `AI · ${J.AI_LEVELS[S.aiLevel].name}`;
   }
+  // 이 편이 잡은 상대 기물을 잡은 순서대로 바에 그림
+  function drawTray(tray, side) {
+    const caps = G.hist.filter(x => x.side === side && x.cap).map(x => x.cap);
+    const prev = tray.dataset.side === String(side) ? +tray.dataset.n : caps.length; // 판을 뒤집어 바가 바뀌면 애니메이션 없음
+    tray.dataset.side = side; tray.dataset.n = caps.length;
+    clear(tray);
+    caps.forEach(p => tray.append(pieceIcon(Math.abs(p), p, 24)));
+    if (caps.length > prev) tray.lastChild.classList.add('fresh');
+    tray.setAttribute('aria-label', caps.length ? '잡은 기물: ' + caps.map(J.pname).join(', ') : '잡은 기물 없음');
+    tray.hidden = !caps.length;
+    fitTray(tray);
+  }
+  // 한 줄에 다 안 들어가면 그만큼만 겹치기 (기본 간격 2px, 최대 18px 겹침)
+  function fitTray(tray) {
+    const kids = [...tray.children], w = tray.clientWidth;
+    if (kids.length < 2 || !w) return;
+    const ov = Math.min(18, Math.max(-2, Math.ceil((kids.length * 24 - w) / (kids.length - 1))));
+    kids.forEach((k, i) => { k.style.marginLeft = i ? -ov + 'px' : '0'; });
+  }
+  addEventListener('resize', () => document.querySelectorAll('.bar-tray').forEach(fitTray));
   function updatePanels(gi) {
     const pos = G.pos, top = -bottomSide(), bot = bottomSide();
     for (const [el, side] of [[$('#bar-top'), top], [$('#bar-bot'), bot]]) {
@@ -3423,6 +3462,7 @@ const Kid = (() => {
       }
       const sc = pos.score(side);
       $('.bar-score', el).textContent = (Number.isInteger(sc) ? sc : sc.toFixed(1)) + '점';
+      drawTray($('.bar-tray', el), side);
       const st = $('.bar-state', el);
       st.textContent = G.over ? '' : (pos.side === side ? (G.thinking && !isHuman(side) ? '생각 중' : (pos.inCheck(side) ? '장군!' : '차례')) : '');
       st.classList.toggle('thinking', G.thinking && pos.side === side && !isHuman(side));
@@ -3862,13 +3902,12 @@ const Kid = (() => {
     $('#voice-note').textContent = Voice.available() ? '이 기기 안의 한국어 음성으로 읽어요. 인터넷으로 보내지 않아요.' : '이 기기에는 인터넷 없이 쓸 수 있는 한국어 음성이 없어서 읽어 주기를 쓸 수 없어요.';
     seg($('#set-sfx'), [[true, '켜기'], [false, '끄기']], S.sfx, v => { S.sfx = v; Sound.set(v); saveSettings(); refresh(); Sound.play('cap'); });
     $('#kid-only').hidden = !kidMode();
-    seg($('#set-rest'), REST_OPTS.map(m => [m, m ? `${m}분` : '끄기']), S.restMin, v => { S.restMin = v; saveSettings(); refresh(); Rest.check(); });
+    const sr = $('#set-rest'); clear(sr); sr.append(restControl());
     $('#rest-note').textContent = restNote();
   }
   function restNote() {
-    if (!S.restMin) return '하루 놀이 시간을 정하지 않았어요.';
-    const D = Kid.ensureDaily(cur()), left = Math.max(0, S.restMin + D.extra - Math.floor(D.sec / 60));
-    return `오늘 ${Math.floor(D.sec / 60)}분 놀았어요 · ${left}분 남았어요. 시간이 되면 쉬는 화면이 떠요.`;
+    if (!S.restMin) return '놀이 시간을 정하지 않았어요.';
+    return `한 번에 ${S.restMin}분 놀면 ${S.restMode === 'tell' ? '알려 줘요' : '대국 중이어도 쉬는 화면이 떠요'}. 앱을 닫고 30분 안에 다시 열면 이어서 재요. 지금 ${Math.ceil(Rest.left() / 60)}분 남았어요.`;
   }
 
   function initPlay() {
@@ -4537,7 +4576,7 @@ const Kid = (() => {
       }
     }
     // 모드가 바뀌면 모드에 딸린 설정(훈수·기물 그림·대국 길이·소리·놀이 시간)은 새 모드 기본값으로
-    const MODE_KEYS = ['coach', 'freq', 'glyph', 'gameLen', 'voice', 'sfx', 'restMin'];
+    const MODE_KEYS = ['coach', 'freq', 'glyph', 'gameLen', 'voice', 'sfx', 'restMin', 'restMode'];
     function modePrefs(prefs, kid) { const d = kid ? KID_DEF : ADULT_DEF, o = { ...(prefs || {}) }; for (const k of MODE_KEYS) o[k] = Array.isArray(d[k]) ? [...d[k]] : d[k]; return validPrefs(o, kid); }
     async function save() {
       const nm = Profile.cleanName(edit.name);
@@ -4671,50 +4710,128 @@ const Kid = (() => {
       host.append(h('h3', { class: 'me-grp' }, '자주 나온 실수와 도움말'));
       if (!R.mistakes.length) host.append(h('p', { class: 'muted' }, '이번 주에는 훈수가 잡아낸 실수가 없어요. 훈수를 켜고 두면 여기에 모여요.'));
       else host.append(h('ol', { class: 'rp-mis' }, R.mistakes.map(m => h('li', null, h('b', null, `${m.what} (${m.n}번)`), h('p', null, m.tip)))));
-      host.append(h('h3', { class: 'me-grp' }, '하루 놀이 시간 정하기'));
-      const seg = h('div', { class: 'seg', role: 'group', 'aria-label': '하루 놀이 시간' });
-      seg.classList.add('seg6');
-      for (const m of REST_OPTS) seg.append(h('button', { type: 'button', class: 'seg-b', 'aria-pressed': String(S.restMin === m), onclick: () => { S.restMin = m; saveSettings(); buildSettings(); paintReport(); Rest.check(); } }, m ? `${m}분` : '끄기'));
-      host.append(seg, h('p', { class: 'muted' }, restNote()));
+      host.append(h('h3', { class: 'me-grp' }, '한 번에 놀 시간 정하기'), restControl(), h('p', { class: 'muted', 'data-rest-note': '' }, restNote()));
     }
     return { paint, activate };
   })();
 
   /* =========================================================
-     쉬는 시간 (키즈 모드 하루 놀이 시간)
+     쉬는 시간 (키즈 모드: 한 번에 놀 시간, 빨간 판이 줄어드는 타이머)
+     앱을 닫고 30분 안에 다시 열면 이어서 재고, 그보다 오래 쉬면 새로 잼.
+     화면이 꺼져 있거나 90초 넘게 아무것도 안 누르면 재지 않음. 대국 중이어도 멈춤
      ========================================================= */
+  const TL_GAP = 30 * 60e3;
+  // 타이머 그림: 네모난 몸통, 남은 분만큼 빨간 판 (한자랑 놀자와 같은 모양)
+  function tlFace(min, size, nums = true) {
+    const P = (r, m) => { const a = m / 60 * 2 * Math.PI; return [150 + r * Math.sin(a), 150 - r * Math.cos(a)]; };
+    const [x, y] = P(112, min);
+    let s = `<svg width="${size}" height="${size}" viewBox="0 0 300 300" aria-hidden="true"><rect x="4" y="4" width="292" height="292" rx="46" fill="#F4F4F2" stroke="#CFD3D8" stroke-width="5"/><circle cx="150" cy="150" r="128" fill="#fff"/>`;
+    if (min >= 60) s += '<circle cx="150" cy="150" r="112" fill="#E0362C"/>';
+    else if (min > 0) s += `<path d="M150 150 L150 38 A112 112 0 ${min > 30 ? 1 : 0} 1 ${x.toFixed(1)} ${y.toFixed(1)} Z" fill="#E0362C"/>`;
+    if (nums) {
+      for (let i = 0; i < 60; i++) { const big = i % 5 === 0, [x1, y1] = P(big ? 114 : 120, i), [x2, y2] = P(127, i); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1F2A37" stroke-width="${big ? 3 : 1.3}"/>`; }
+      for (let m = 0; m < 60; m += 5) { const [nx, ny] = P(100, m); s += `<text x="${nx.toFixed(1)}" y="${(ny + 6).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="900" fill="${m && m < min ? '#fff' : '#1F2A37'}">${m}</text>`; }
+      s += `<circle cx="150" cy="150" r="26" fill="#fff" stroke="#BFC5CC" stroke-width="3"/><rect x="146" y="128" width="8" height="44" rx="4" fill="#BFC5CC" transform="rotate(${min * 6} 150 150)"/>`;
+    } else s += '<circle cx="150" cy="150" r="20" fill="#fff" stroke="#BFC5CC" stroke-width="8"/>';
+    return s + '</svg>';
+  }
+  // 설정 칸: 빨간 판 돌리기 + 빠른 버튼 + 시간이 다 되면 (설정 패널·부모님 리포트 두 곳에서 씀)
+  function restControl() {
+    const dial = h('div', { class: 'tl-dial', role: 'slider', tabindex: '0', 'aria-label': '한 번에 놀 시간', 'aria-valuemin': '5', 'aria-valuemax': '60' });
+    const big = h('p', { class: 'tl-big' }), quick = h('div', { class: 'seg', role: 'group', 'aria-label': '빨리 고르기' }), mode = h('div', { class: 'seg', role: 'group', 'aria-label': '시간이 다 되면' });
+    const commit = () => { saveSettings(); Rest.check(); for (const n of document.querySelectorAll('#rest-note, [data-rest-note]')) n.textContent = restNote(); };
+    function paint() {
+      const m = S.restMin;
+      dial.innerHTML = tlFace(m, 220); dial.classList.toggle('off', !m);
+      dial.setAttribute('aria-valuenow', String(m)); dial.setAttribute('aria-valuetext', m ? `${m}분` : '끄기');
+      clear(big); big.append(m ? '한 번에 ' : '', m ? h('b', null, `${m}분`) : '시간을 재지 않아요');
+      clear(quick); for (const v of [15, 30, 45, 60, 0]) quick.append(h('button', { type: 'button', class: 'seg-b', 'aria-pressed': String(v === m), onclick: () => { S.restMin = v; paint(); commit(); } }, v ? `${v}분` : '끄기'));
+      clear(mode); for (const [v, l] of [['rest', '쉬게 하기'], ['tell', '알려 주기만']]) mode.append(h('button', { type: 'button', class: 'seg-b', 'aria-pressed': String(S.restMode === v), onclick: () => { S.restMode = v; paint(); commit(); } }, l));
+    }
+    // 누른 곳의 각도를 5분 단위로. 맨 위(0)를 넘어갈 때 60분↔5분으로 튀지 않게 막음
+    function fromPoint(ev) {
+      const r = dial.getBoundingClientRect();
+      const a = Math.atan2(ev.clientX - (r.left + r.width / 2), -(ev.clientY - (r.top + r.height / 2)));
+      let m = Math.round(((a + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI) * 12) * 5;
+      const prev = S.restMin || 30;
+      if (m === 0 || m === 60) m = prev >= 30 ? 60 : 5;
+      if (prev >= 50 && m <= 10) m = 60;
+      if (prev <= 10 && m >= 50) m = 5;
+      m = Math.max(5, Math.min(60, m));
+      if (m !== S.restMin) { S.restMin = m; paint(); Sound.play('tap'); }
+    }
+    dial.addEventListener('pointerdown', e => {
+      e.preventDefault(); try { dial.setPointerCapture(e.pointerId); } catch (x) { /* 무시 */ }
+      fromPoint(e);
+      const mv = ev => fromPoint(ev);
+      const up = () => { dial.removeEventListener('pointermove', mv); dial.removeEventListener('pointerup', up); dial.removeEventListener('pointercancel', up); commit(); };
+      dial.addEventListener('pointermove', mv); dial.addEventListener('pointerup', up); dial.addEventListener('pointercancel', up);
+    });
+    dial.addEventListener('keydown', e => {
+      const k = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key]; if (!k) return;
+      e.preventDefault(); S.restMin = Math.max(5, Math.min(60, (S.restMin || 30) + k)); paint(); commit();
+    });
+    paint();
+    return h('div', { class: 'tl-set' }, dial, big, h('p', { class: 'note' }, '빨간 판을 손가락으로 돌려서 정해요. 5분씩 맞춰져요.'), quick, h('p', { class: 'note' }, '시간이 다 되면'), mode);
+  }
   const Rest = (() => {
     let lastAct = Date.now();
     for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, () => { lastAct = Date.now(); Sound.unlock(); }, true);
-    const el = $('#rest');
-    const limit = () => (kidMode() && S.restMin ? (S.restMin + Kid.ensureDaily(cur()).extra) * 60 : 0);
+    const el = $('#rest'), mini = $('#tl-mini');
+    // 한 번 놀이: { used 초, extra 분, at 마지막으로 잰 때, warned, told } (캐릭터를 바꿔도 이어서 잼)
+    let run = store.get('hunsu.run.v1', null);
+    const save = () => store.set('hunsu.run.v1', run);
+    function R() {
+      const ok = run && typeof run === 'object' && Number.isFinite(run.used) && Number.isFinite(run.extra) && Number.isFinite(run.at) && Date.now() - run.at <= TL_GAP;
+      if (!ok) { run = { used: 0, extra: 0, at: Date.now(), warned: false, told: false }; save(); }
+      return run;
+    }
+    const on = () => kidMode() && S.restMin > 0;
+    const left = () => (S.restMin + R().extra) * 60 - R().used;
+    function paintMini() {
+      mini.hidden = !on();
+      if (mini.hidden) return;
+      const l = Math.max(0, left()), m = Math.ceil(l / 60);
+      mini.innerHTML = tlFace(Math.min(60, l / 60), 28, false);
+      mini.append(h('span', null, l > 0 ? `${m}분 남음` : '시간 끝'));
+      mini.classList.toggle('low', l <= 300);
+    }
     function tick() {
       if (document.visibilityState !== 'visible') return;
       const c = cur(), before = c.daily && c.daily.d;
-      if (Date.now() - lastAct < 90e3 && el.hidden) Kid.tick(c, 15); else Kid.ensureDaily(c);
+      if (Date.now() - lastAct < 90e3 && el.hidden) {
+        Kid.tick(c, 15);
+        if (on()) { const r = R(); r.used += 15; r.at = Date.now(); save(); }
+      } else Kid.ensureDaily(c);
       if (c.daily.d !== before) renderMissions();
       saveChars();
       if (kidMode() && !Gate.ok() && $('#settings').open) $('#settings').open = false;
       check();
     }
     function check() {
-      const lim = limit();
-      if (!lim) { hide(); return; }
-      const D = Kid.ensureDaily(cur());
-      if (!D.warned && D.sec >= lim - 300 && D.sec < lim) { D.warned = true; saveChars(); toast('5분 뒤에 쉬는 시간이에요.', 3600); if (!Sheet.open) Voice.say('5분 뒤에 쉬는 시간이에요.'); }
-      if (D.sec >= lim && !Gate.ok()) show(); else hide();
+      paintMini();
+      if (!on()) { hide(); return; }
+      const r = R(), l = left();
+      if (!r.warned && l <= 300 && l > 0) { r.warned = true; save(); toast('5분 뒤에 쉬는 시간이에요.', 3600); if (!Sheet.open) Voice.say('5분 뒤에 쉬는 시간이에요.'); }
+      if (l > 0 || Gate.ok()) { hide(); return; }
+      if (S.restMode === 'tell') {
+        hide();
+        if (!r.told) { r.told = true; save(); toast(`${S.restMin + r.extra}분 동안 열심히 했어요. 이제 쉬어 볼까요?`, 5000); Voice.say('놀이 시간이 다 됐어요. 이제 쉬어 볼까요?'); }
+        return;
+      }
+      show();
     }
     function show() {
       if (!el.hidden) return;
       if (Sheet.open) Sheet.close('rest');
       setFocus(false);
-      const c = cur(), D = Kid.ensureDaily(c), av = $('#rest-av');
+      const c = cur(), av = $('#rest-av');
       clear(av); av.append(avatar(c, 150, 'sleep'));
-      $('#rest-text').textContent = `오늘 ${Math.floor(D.sec / 60)}분 동안 장기를 했어요. 이제 눈도 쉬고 몸도 움직여요. 내일 또 만나요!`;
+      $('#rest-text').textContent = `${S.restMin + R().extra}분 동안 장기를 했어요. 이제 눈도 쉬고 몸도 움직여요. 조금 쉬었다가 또 만나요!`;
       el.hidden = false;
       for (const x of document.querySelectorAll('header, main')) x.inert = true;
       Sound.play('star');
-      Voice.say('오늘은 여기까지! 눈도 쉬고 몸도 움직여요. 내일 또 만나요!');
+      Voice.say('이제 쉬는 시간! 눈도 쉬고 몸도 움직여요.');
       setTimeout(() => $('#rest-btn').focus({ preventScroll: true }), 50);
     }
     function hide() {
@@ -4727,13 +4844,13 @@ const Kid = (() => {
       hide();
       const r = await Sheet.show({ noKid: true, kicker: '부모님', seal: '時', color: '#5d5040', title: '어떻게 할까요?', lines: ['5분 동안은 쉬는 화면이 뜨지 않아요.'],
         actions: [{ id: 'more', label: '15분 더 놀기', primary: true }, { id: 'me', label: '캐릭터 바꾸기' }, { id: 'set', label: '놀이 시간 바꾸기' }] });
-      if (r === 'more') { const D = Kid.ensureDaily(cur()); D.extra = Math.min(600, D.extra + 15); D.warned = false; saveChars(); toast('15분 더 놀 수 있어요.', 2400); }
+      if (r === 'more') { const x = R(); x.extra = Math.min(600, x.extra + 15); x.warned = false; x.told = false; save(); paintMini(); toast('15분 더 놀 수 있어요.', 2400); }
       else if (r === 'me') openTab('me');
       else if (r === 'set') { openTab('play'); $('#settings').open = true; setTimeout(() => $('#set-rest').scrollIntoView({ block: 'center' }), 50); }
     };
     setInterval(tick, 15000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
-    return { check, tick };
+    return { check, tick, left: () => (on() ? Math.max(0, left()) : 0) };
   })();
 
   /* ---------- 시작 ---------- */
