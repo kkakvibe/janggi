@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3+QooxRweZb02fb+BOoKE3zy1br5sFIElhQfg/myka0='; style-src 'sha256-hZRE5WesK/YS0Hww1xbin5VKWSFuosuzLyxZZPHUfWU='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EFgtauMTDydR1bOHggQN9CNY6owpC2FDfkS9ajVsRBM='; style-src 'sha256-ZzVHB1DQhrQoz6ITmfhRTYbvDF2zbI/iBu9zNdKQS64='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -536,6 +536,10 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
 .hd-pen svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .hd-dot { position: absolute; right: -5px; top: -4px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: #d92d20; color: #fff; border: 2px solid var(--paper-3); font: 800 11px/16px var(--sans); text-align: center; }
 .me-back { justify-self: start; }
+/* 부모님 설정 밑 끄기 (한자랑 놀자와 같은 모양) */
+.offbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 18px; }
+.offbar span { min-width: 0; color: var(--ink-2); font-weight: 700; font-size: 15px; }
+.offbar .btn { flex: none; min-height: 50px; padding: 8px 22px; font-size: 16px; }
 /* 맨 아래 버전·만든이 (업데이트됐는지 바로 확인) */
 .ver { max-width: 1080px; margin: 22px auto 10px; padding: 0 16px; text-align: center; color: var(--ink-3); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
 .brand h1 { font: 800 23px/1.2 var(--sans); letter-spacing: -0.02em; }
@@ -680,6 +684,11 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
         </div>
       </details>
 
+      <div class="card offbar">
+        <span id="off-text">기록은 저장돼 있어요</span>
+        <button class="btn btn-ink" id="btn-off" type="button"><svg class="pb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>끄기</button>
+      </div>
+
       <section class="card log">
         <div class="log-tabs" role="tablist" aria-label="기록">
           <button class="log-tab" role="tab" type="button" data-pane="log" aria-selected="true">훈수 기록</button>
@@ -755,7 +764,7 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
     <section class="card me-badges" id="me-badges" aria-label="배지"></section>
   </section>
 </main>
-<footer class="ver">v26.12.07.21.29 · 만든이 KKAKVIBE</footer>
+<footer class="ver">v26.12.09.22.20 · 만든이 KKAKVIBE</footer>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sheet-title" hidden>
   <div class="sheet-card">
@@ -4930,6 +4939,20 @@ const Kid = (() => {
   Rest.check();
   $('#bar-bot .bar-chip').addEventListener('click', () => { if (S.mode === 'ai') openTab('me'); });
   $('#hd-av').addEventListener('click', () => openTab('me'));
+  // 끄기: 웹 페이지는 스스로 창을 닫지 못하는 경우가 많아서, 창 닫기를 시도한 뒤 안 닫히면 나가는 방법을 알려 줌
+  const asApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  $('#off-text').textContent = asApp() ? '앱으로 열렸어요 · 기록은 저장돼 있어요' : '기록은 저장돼 있어요';
+  $('#btn-off').addEventListener('click', async () => {
+    const r = await Sheet.show({ kicker: '끄기', seal: '止', color: '#5d5040', title: '장기랑 놀자를 끌까요?', lines: ['지금까지 둔 기록은 저장돼 있어요.'],
+      actions: [{ id: 'off', label: '끄기', primary: true }, { id: 'no', label: '더 할래요' }] });
+    if (r !== 'off') return;
+    saveChars(); Voice.stop();
+    try { window.close(); } catch (e) { /* 닫지 못하면 아래 안내 */ }
+    setTimeout(() => Sheet.show({ kicker: '끄기', seal: '止', color: '#5d5040', title: '이렇게 끄면 돼요', lines: asApp()
+      ? ['화면 맨 아래에서 위로 쓸어 올리면 홈 화면으로 나가요.', '완전히 닫으려면 최근 앱에서 장기랑 놀자를 위로 밀어요.']
+      : ['화면 맨 아래에서 위로 쓸어 올리기 (또는 홈 버튼)', '완전히 닫으려면 최근 앱에서 브라우저를 위로 밀어 닫기'],
+      actions: [{ id: 'ok', label: '확인', primary: true }] }), 300);
+  });
   $('#me-back').addEventListener('click', () => { openTab('play'); scrollTo(0, 0); });
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     let hadSW = !!navigator.serviceWorker.controller;
