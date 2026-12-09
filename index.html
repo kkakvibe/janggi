@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EFgtauMTDydR1bOHggQN9CNY6owpC2FDfkS9ajVsRBM='; style-src 'sha256-ZzVHB1DQhrQoz6ITmfhRTYbvDF2zbI/iBu9zNdKQS64='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YO8fwUAnkferjqQW28tCYjKyk+OVg6kJbOJOAruawsQ='; style-src 'sha256-z7+dGUHhnsVS90xtiv+Iv8Sk+v/oaDDEAJvmSmGSJ7g='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -536,6 +536,24 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
 .hd-pen svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .hd-dot { position: absolute; right: -5px; top: -4px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: #d92d20; color: #fff; border: 2px solid var(--paper-3); font: 800 11px/16px var(--sans); text-align: center; }
 .me-back { justify-self: start; }
+/* 시작 화면 (한자랑 놀자와 같은 틀, 먹색 바탕) */
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: var(--ink); color: #fff; cursor: pointer; transition: opacity .25s; }
+.splash.gone { opacity: 0; pointer-events: none; }
+.sp-in { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; margin-top: -4vh; }
+.sp-box { width: min(170px, 34vw); aspect-ratio: 1; display: grid; place-items: center; border: 3px solid #c9b58e; box-shadow: 0 8px 0 rgba(0, 0, 0, .25); background: linear-gradient(#e6d8bb, #e6d8bb) center / 2px 100% no-repeat, linear-gradient(#e6d8bb, #e6d8bb) center / 100% 2px no-repeat, var(--paper-3); color: var(--han); font: 700 min(124px, 25vw)/1 var(--serif); }
+.sp-name { margin: 0; font: 900 clamp(2.2rem, 6vw, 3.4rem)/1.15 var(--sans); letter-spacing: -0.02em; }
+.sp-sub { font-weight: 700; opacity: .85; margin-top: -6px; }
+.sp-dots { display: flex; gap: 10px; margin-top: 6px; }
+.sp-dots i { width: 11px; height: 11px; border-radius: 50%; background: #fff; animation: sp-blink 1s infinite; }
+.sp-dots i:nth-child(2) { animation-delay: .2s; }
+.sp-dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes sp-blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sp-dots i { animation: none; opacity: .7; } .splash { transition: none; } }
+.sp-ver { position: absolute; left: 0; right: 0; bottom: calc(22px + env(safe-area-inset-bottom)); text-align: center; color: #fff; font-size: .9rem; font-weight: 600; opacity: .75; }
+/* 가로 태블릿: 머리글·판·대국 버튼이 스크롤 없이 한 화면에 들어오게 판 크기를 화면 높이에 맞춤 */
+@media (orientation: landscape) and (min-width: 700px) {
+  body:not(.focus) .board-wrap { max-width: min(590px, max(340px, calc((100dvh - 340px) * .907))); }
+}
 /* 부모님 설정 밑 끄기 (한자랑 놀자와 같은 모양) */
 .offbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 18px; }
 .offbar span { min-width: 0; color: var(--ink-2); font-weight: 700; font-size: 15px; }
@@ -591,6 +609,10 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
 </style>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="sp-in"><div class="sp-box">訓</div><p class="sp-name">장기랑 놀자!</p><span class="sp-sub">훈수장기 · 두면서 배우는 장기</span><span class="sp-dots"><i></i><i></i><i></i></span></div>
+  <span class="sp-ver" data-ver></span>
+</div>
 <header class="top">
   <div class="brand">
     <button class="hd-av" id="hd-av" type="button" aria-label="내 캐릭터 보기"><span class="hd-face" id="hd-face"></span><span class="hd-dot" id="hd-dot" aria-hidden="true" hidden></span><span class="hd-pen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg></span></button>
@@ -681,6 +703,7 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
             <button class="btn btn-ink" id="btn-start" type="button">새 대국 시작</button>
             <button class="btn btn-line" id="btn-score" type="button">점수로 끝내기</button>
           </div>
+          <p class="ver" data-ver></p>
         </div>
       </details>
 
@@ -764,7 +787,7 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
     <section class="card me-badges" id="me-badges" aria-label="배지"></section>
   </section>
 </main>
-<footer class="ver">v26.12.09.22.20 · 만든이 KKAKVIBE</footer>
+<footer class="ver" data-ver></footer>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sheet-title" hidden>
   <div class="sheet-card">
@@ -791,6 +814,20 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 "use strict";
+/* ===== 버전·만든이 + 시작 화면 ===== */
+{
+  // 버전 = 서버가 알려 주는 이 파일의 시각(GitHub에 올린 시각)을 한국 시간으로. 손으로 고치는 숫자 없음
+  const d = new Date(document.lastModified);
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(isNaN(d) ? new Date() : d).map(x => [x.type, x.value]));
+  const ver = `v${p.year}.${p.month}.${p.day}.${p.hour}.${p.minute} · 만든이 kkakvibe`;
+  for (const el of document.querySelectorAll('[data-ver]')) el.textContent = ver;
+  // 시작 화면: 1초 뒤 저절로, 누르면 바로 넘어감
+  const sp = document.getElementById('splash');
+  let gone = false;
+  const go = () => { if (gone) return; gone = true; sp.classList.add('gone'); setTimeout(() => sp.remove(), 300); };
+  sp.addEventListener('click', go);
+  setTimeout(go, 1000);
+}
 /* ===== 장기 규칙 엔진 + AI ===== */
 const J = (() => {
   'use strict';
