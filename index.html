@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YO8fwUAnkferjqQW28tCYjKyk+OVg6kJbOJOAruawsQ='; style-src 'sha256-z7+dGUHhnsVS90xtiv+Iv8Sk+v/oaDDEAJvmSmGSJ7g='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Wtc5MGgpD150vbjUvu+7m3fidZ6qpsMvTSv7MTShm4E='; style-src 'sha256-z7+dGUHhnsVS90xtiv+Iv8Sk+v/oaDDEAJvmSmGSJ7g='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -3462,6 +3462,12 @@ const Kid = (() => {
   const isHuman = side => S.mode === 'pvp' || side === S.mySide;
   const bottomSide = () => (S.mode === 'pvp' ? CHO : S.mySide);
 
+  // 난이도는 판마다 고정. 아직 한 수도 안 둔 판이면 바로, 아니면 다음 판부터
+  function lvChanged(quiet) {
+    if (G.lv === S.aiLevel) return;
+    if (!G.hist.length && !G.thinking) { G.lv = S.aiLevel; return; }
+    if (!G.over && !quiet) toast(`‘${J.AI_LEVELS[S.aiLevel].name}’ 수준은 다음 판부터 적용돼요.`, 2600);
+  }
   function newGame() {
     Sheet.close('new');
     const opp = S.oppCharim === 'random' ? CH_KEYS[(Math.random() * 4) | 0] : S.oppCharim;
@@ -3470,6 +3476,7 @@ const Kid = (() => {
     const hanC = S.mode === 'pvp' ? opp : (S.mySide === CHO ? opp : mine);
     G.pos = J.setup(choC, hanC);
     G.charims = { [CHO]: choC, [HAN]: hanC };
+    G.gid = (G.gid || 0) + 1; G.lv = S.aiLevel; G.thinking = false; // 판 번호(이전 판의 늦은 AI 수 무시) · 이 판의 난이도(중간에 바꿔도 다음 판부터)
     G.hist = []; G.over = null; G.busy = false; G.sel = -1; G.legal = []; G.overlay = null; G.evalCp = null; G.anim = null;
     G.fired = new Set(); G.lastKeys = new Set(); G.logs = []; G.rankDone = false; G.expr = 'smile';
     G.track = { undos: 0, hints: 0, coachUsed: false, lost: 0, caps: [], forks: 0, formed: false };
@@ -3530,7 +3537,7 @@ const Kid = (() => {
 
   function sideLabel(side) {
     if (S.mode === 'pvp') return side === CHO ? '초' : '한';
-    return side === S.mySide ? cur().name : `AI · ${J.AI_LEVELS[S.aiLevel].name}`;
+    return side === S.mySide ? cur().name : `AI · ${J.AI_LEVELS[G.lv].name}`;
   }
   // 이 편이 잡은 상대 기물을 잡은 순서대로 바에 그림
   function drawTray(tray, side) {
@@ -3758,7 +3765,7 @@ const Kid = (() => {
         const result = o.draw ? 'D' : (o.winner === me ? 'W' : 'L');
         const T = G.track || {};
         const out = Profile.recordGame(ch, {
-          lv: S.aiLevel, result, reason: o.reason, mate: result === 'W' && o.reason === '외통',
+          lv: G.lv, result, reason: o.reason, mate: result === 'W' && o.reason === '외통',
           myMoves: G.hist.filter(x => x.side === me && x.m !== PASS).length, undos: T.undos || 0, hints: T.hints || 0,
           coachUsed: !!T.coachUsed, lost: T.lost || 0, caps: T.caps || [], forks: T.forks || 0, formed: !!T.formed,
           scoreDiff: G.pos.score(me) - G.pos.score(-me),
@@ -3771,7 +3778,7 @@ const Kid = (() => {
       }
     }
     if (res) {
-      const lvName = J.AI_LEVELS[S.aiLevel].name;
+      const lvName = J.AI_LEVELS[G.lv].name;
       if (res.to > res.from) {
         seal = '昇'; kicker = '승급';
         head = `승급! ${Coach.j(rankName(res.to), '이')} 됐어요`;
@@ -3781,7 +3788,7 @@ const Kid = (() => {
       }
       if (res.capped) {
         const nl = Profile.nextLevelFor(R.r);
-        lines.push(nl != null ? `‘${lvName}’ 단계로는 ${Coach.j(rankName(RANK_CAP[S.aiLevel]), '이')} 끝이에요. 더 올라가려면 AI를 ‘${J.AI_LEVELS[nl].name}’ 이상으로 올려서 이겨 보세요.` : '가장 높은 급수에 올랐어요. 대단해요!');
+        lines.push(nl != null ? `‘${lvName}’ 단계로는 ${Coach.j(rankName(RANK_CAP[G.lv]), '이')} 끝이에요. 더 올라가려면 AI를 ‘${J.AI_LEVELS[nl].name}’ 이상으로 올려서 이겨 보세요.` : '가장 높은 급수에 올랐어요. 대단해요!');
       } else if (res.to > res.from) {
         lines.push(`다음 ${rankName(Math.min(RANK_MAX, R.r + 1))}까지 ${rankNeed(R.r) - R.p}번 더 이기면 돼요.`);
         const t0 = Profile.tierOf(res.from), t1 = Profile.tierOf(res.to);
@@ -3801,6 +3808,7 @@ const Kid = (() => {
   function ownMovesOf(side) { return G.hist.filter(x => x.side === side && x.m !== PASS).map(x => ({ from: x.from, to: x.to, cap: x.cap })); }
 
   async function humanMove(m, ack) {
+    const gid = G.gid;
     const before = G.pos.clone(), mover = G.pos.side;
     G.sel = -1; G.legal = [];
     G.anim = { from: J.from(m), to: J.to(m) };
@@ -3827,6 +3835,7 @@ const Kid = (() => {
     if (lv.size) {
       if (lv.has(4) || lv.has(5)) { $('#strip-text').textContent = '훈수 생각 중…'; }
       await later(lv.has(4) || lv.has(5) ? 260 : 120);
+      if (gid !== G.gid) return;
       const ctx = { lv, engine: (lv.has(4) || lv.has(5)) ? engCoach : null, ownMoves: ownMovesOf(mover).slice(0, -1), fired: G.fired, goal: !!S.goal };
       const after = G.pos.clone();
       const tips = Coach.afterMove(before, m, after, ctx).filter(t => !(ack && ack.has(t.key)));
@@ -3843,6 +3852,7 @@ const Kid = (() => {
         if (topTip.sev >= 40) setExpr(topTip.expr || 'worry', 0);
         const r = await Sheet.show({ lv: topTip.lv, title: topTip.title, lines: topTip.lines, list: extra.length ? extra : null, actions, easy: topTip.easy, expr: topTip.expr, sfx: topTip.sev >= 40 ? 'warn' : null });
         G.overlay = null; setExpr('smile', 0);
+        if (gid !== G.gid) return;
         if (r === 'undo') { undoOnce(); G.evalCp = null; G.busy = false; if (G.track) G.track.undos++; listened(); render(); return; }
       } else {
         const praise = tips.find(t => t.sev >= 10);
@@ -3860,10 +3870,12 @@ const Kid = (() => {
 
   async function aiMove() {
     if (G.over) return;
+    const gid = G.gid;
     G.busy = true; G.thinking = true; render();
     await later(60);
+    if (gid !== G.gid) return;
     const pos = G.pos, aiSide = pos.side;
-    const opts = { ...J.AI_LEVELS[S.aiLevel] };
+    const opts = { ...J.AI_LEVELS[G.lv] };
     if (S.bikjang !== 'off' && pos.bikjang() && pos.score(aiSide) > pos.score(-aiSide)) {
       opts.filter = m => { const q = pos.clone(); q.make(m); return !q.bikjang(); };
       opts.blunder = 0;
@@ -3872,6 +3884,7 @@ const Kid = (() => {
     const res = engAI.search(pos, opts);
     const spent = performance.now() - t0;
     if (spent < 450) await later(450 - spent); // 너무 빨리 두면 아이가 따라가기 어려워서 잠깐 쉼
+    if (gid !== G.gid) return; // 그사이 새 판이 시작됨
     G.thinking = false;
     if (!res) { G.busy = false; checkEnd() ? showOver() : render(); return; }
     if (res.depth >= 2 && !opts.noise) G.evalCp = (aiSide === bottomSide() ? 1 : -1) * res.score;
@@ -3896,8 +3909,10 @@ const Kid = (() => {
     if (G.over) return;
     const lv = lvSet();
     if (!lv.size || !isHuman(G.pos.side)) { render(); return; }
+    const gid = G.gid;
     G.busy = true; render();
     await later(30);
+    if (gid !== G.gid) return;
     const tctx = { lv, lastKeys: G.lastKeys };
     const tips = Coach.atTurnStart(G.pos, tctx);
     G.lastKeys = tctx.nextKeys || new Set();
@@ -3918,6 +3933,7 @@ const Kid = (() => {
     } else {
       await Sheet.show({ lv: t.lv, title: t.title, lines: t.lines, list: extra.length ? extra : null, easy: t.easy, expr: t.expr, sfx });
     }
+    if (gid !== G.gid) return;
     G.overlay = null; G.busy = false; render();
   }
 
@@ -3942,8 +3958,10 @@ const Kid = (() => {
 
   async function hint() {
     if (G.busy || G.over || !isHuman(G.pos.side)) return;
+    const gid = G.gid;
     G.busy = true; $('#strip-text').textContent = 'AI가 좋은 수를 찾는 중…';
     await later(40);
+    if (gid !== G.gid) return;
     const res = engCoach.search(G.pos, { depth: 5, time: 900 });
     if (!res) { G.busy = false; render(); return; }
     const why = Coach.reason(G.pos, res.move);
@@ -3951,6 +3969,7 @@ const Kid = (() => {
     G.overlay = { arrows: [{ from: J.from(res.move), to: J.to(res.move), kind: 'suggest' }], marks: [] };
     render();
     const r = await Sheet.show({ kicker: '힌트', seal: '助', title: '이렇게 두면 어때요?', easy: '초록 화살표처럼 두면 어때요?', expr: 'think', lines: [Coach.moveDesc(G.pos, res.move, G.pos.side) + '.', ...why], actions: [{ id: 'play', label: '이 수 두기', primary: true }, { id: 'close', label: '닫기' }] });
+    if (gid !== G.gid) return;
     G.overlay = null; G.busy = false;
     if (r === 'play') humanMove(res.move); else render();
   }
@@ -3996,7 +4015,7 @@ const Kid = (() => {
     const refresh = () => buildSettings();
     seg($('#set-mode'), [['ai', 'AI와 대국'], ['pvp', '둘이서']], S.mode, v => { S.mode = v; saveSettings(); refresh(); });
     $('#ai-only').hidden = S.mode !== 'ai';
-    seg($('#set-level'), J.AI_LEVELS.map((l, i) => [i, l.name]), S.aiLevel, v => { S.aiLevel = v; saveSettings(); refresh(); updatePanels(goalInfo()); });
+    seg($('#set-level'), J.AI_LEVELS.map((l, i) => [i, l.name]), S.aiLevel, v => { S.aiLevel = v; saveSettings(); lvChanged(); refresh(); updatePanels(goalInfo()); });
     $('#level-note').textContent = `${J.AI_LEVELS[S.aiLevel].note} · 이기면 ${rankName(RANK_CAP[S.aiLevel])}까지 올라가요`;
     seg($('#set-side'), [[CHO, '초 (먼저 둠)'], [HAN, '한 (나중에 둠)']], S.mySide, v => { S.mySide = v; saveSettings(); refresh(); });
     const chOpt = (cur) => CH_KEYS.map(k => h('option', { value: k, selected: k === cur }, `${k} · ${J.CHARIMS[k]}`));
@@ -4453,7 +4472,7 @@ const Kid = (() => {
 
     /* 기물 퍼즐 */
     function openPuzzle(pz) {
-      Object.assign(st, { page: 'pz', pz, hero: SQ(pz.hero[0], pz.hero[1]), mask: (1 << Kid.puzzleItems(pz).length) - 1, moves: 0, solved: false, msg: null, overlay: null });
+      Object.assign(st, { page: 'pz', pz, hero: SQ(pz.hero[0], pz.hero[1]), mask: (1 << Kid.puzzleItems(pz).length) - 1, moves: 0, solved: false, msg: null, overlay: null, prev: [], stuck: false });
       showView(); paintPuzzle();
       Voice.say(pz.say);
     }
@@ -4466,15 +4485,28 @@ const Kid = (() => {
         h('p', { class: 'pz-count' }, h('b', null, `움직인 수 ${st.moves}`), ` · ${par}수 안에 끝내면 별 세 개`));
       if (st.msg) info.append(h('p', { class: 'msg ' + st.msg.kind }, st.msg.text));
       const ctrl = $('#mini-ctrl'); clear(ctrl);
+      if (st.stuck) ctrl.append(h('button', { type: 'button', class: 'btn btn-ink', onclick: puzzleBack }, '한 수 뒤로'));
       if (!st.solved) ctrl.append(h('button', { type: 'button', class: 'btn btn-line', onclick: puzzleHint }, '힌트'));
       ctrl.append(h('button', { type: 'button', class: 'btn btn-line', onclick: () => openPuzzle(pz) }, '처음부터'));
       if (st.solved) { const nx = nextPuzzle(pz); ctrl.append(h('button', { type: 'button', class: 'btn btn-ink', onclick: () => (nx ? openPuzzle(nx) : showMenu()) }, nx ? '다음 단계' : '목록으로')); }
       draw();
     }
     function nextPuzzle(pz) { const i = Kid.PUZZLES.indexOf(pz); return Kid.PUZZLES[i + 1] || null; }
+    // 졸처럼 뒤로 못 가는 기물이 별을 지나치면 더는 풀 수 없음 → 알려 주고 한 수 되돌리게 함
+    function puzzleStuck() {
+      st.stuck = true; st.overlay = null;
+      st.msg = { kind: 'warn', text: '별을 지나쳤어요. 한 칸 돌아갈까요?' };
+      Voice.say(st.msg.text); paintPuzzle();
+    }
+    function puzzleBack() {
+      const p = st.prev.pop(); if (!p) return;
+      Object.assign(st, p, { stuck: false, msg: null, overlay: null });
+      Sound.play('step'); paintPuzzle();
+    }
     function puzzleHint() {
       const sol = Kid.solve(st.pz, st.hero, st.mask);
-      if (!sol || !sol.path.length) return;
+      if (!sol) return puzzleStuck();
+      if (!sol.path.length) return;
       st.overlay = { arrows: [{ from: st.hero, to: sol.path[0], kind: 'suggest' }], marks: [] };
       st.msg = { kind: 'info', text: '초록 화살표처럼 가 봐요.' };
       Voice.say(st.msg.text); paintPuzzle();
@@ -4484,10 +4516,13 @@ const Kid = (() => {
       const pz = st.pz, pos = Kid.puzzlePos(pz, st.hero, st.mask);
       if (pos.legalFrom(st.hero).map(J.to).includes(sq)) {
         const before = st.mask, cap = pos.b[sq];
+        st.prev.push({ hero: st.hero, mask: st.mask, moves: st.moves });
         const nx = Kid.puzzleStep(pz, st.hero, st.mask, sq);
         st.anim = { from: st.hero, to: sq }; st.hero = nx.hero; st.mask = nx.mask; st.moves++; st.overlay = null; st.msg = null;
         Sound.play(cap ? 'cap' : before !== st.mask ? 'star' : 'step');
         if (!st.mask) { solved(); return; }
+        st.stuck = false;
+        if (!Kid.solve(pz, st.hero, st.mask)) return puzzleStuck();
         paintPuzzle(); return;
       }
       if (pos.b[sq] > 0) { st.msg = { kind: 'info', text: '이번에는 고른 기물 하나만 움직여요. 다른 기물은 쉬어요.' }; Voice.say(st.msg.text); paintPuzzle(); return; }
@@ -4820,9 +4855,9 @@ const Kid = (() => {
         num('미니 장기', `${T.minis}판`), num('훈수 듣고 고침', `${T.listen}번`), num('받은 스티커', `${T.stickers}장`)));
       const lvName = i => J.AI_LEVELS[i].name;
       if (R.suggest === 'up' && S.aiLevel < J.AI_LEVELS.length - 1) host.append(h('div', { class: 'rp-tip up' }, h('p', null, `‘${lvName(S.aiLevel)}’ 단계에서 최근 ${R.recent.n}판 중 ${R.recent.w}판을 이겼어요. 한 단계 올려 볼 때예요.`),
-        h('button', { type: 'button', class: 'btn btn-ink btn-sm', onclick: () => { S.aiLevel++; saveSettings(); buildSettings(); paintReport(); toast(`AI를 ‘${lvName(S.aiLevel)}’으로 올렸어요. 새 대국부터 적용돼요.`, 2800); } }, `‘${lvName(S.aiLevel + 1)}’으로 올리기`)));
+        h('button', { type: 'button', class: 'btn btn-ink btn-sm', onclick: () => { S.aiLevel++; saveSettings(); lvChanged(true); buildSettings(); paintReport(); toast(`AI를 ‘${lvName(S.aiLevel)}’으로 올렸어요. 새 대국부터 적용돼요.`, 2800); } }, `‘${lvName(S.aiLevel + 1)}’으로 올리기`)));
       else if (R.suggest === 'down' && S.aiLevel > 0) host.append(h('div', { class: 'rp-tip down' }, h('p', null, `‘${lvName(S.aiLevel)}’ 단계에서 최근 ${R.recent.n}판 중 ${R.recent.l}판을 졌어요. 한 단계 내려서 이기는 재미를 먼저 느끼게 해 주세요.`),
-        h('button', { type: 'button', class: 'btn btn-ink btn-sm', onclick: () => { S.aiLevel--; saveSettings(); buildSettings(); paintReport(); toast(`AI를 ‘${lvName(S.aiLevel)}’으로 내렸어요. 새 대국부터 적용돼요.`, 2800); } }, `‘${lvName(S.aiLevel - 1)}’으로 내리기`)));
+        h('button', { type: 'button', class: 'btn btn-ink btn-sm', onclick: () => { S.aiLevel--; saveSettings(); lvChanged(true); buildSettings(); paintReport(); toast(`AI를 ‘${lvName(S.aiLevel)}’으로 내렸어요. 새 대국부터 적용돼요.`, 2800); } }, `‘${lvName(S.aiLevel - 1)}’으로 내리기`)));
       else if (R.recent.n) host.append(h('p', { class: 'muted' }, `‘${lvName(S.aiLevel)}’ 단계 최근 ${R.recent.n}판: ${R.recent.w}승 ${R.recent.l}패. 지금 단계가 알맞아요.`));
       host.append(h('h3', { class: 'me-grp' }, '자주 나온 실수와 도움말'));
       if (!R.mistakes.length) host.append(h('p', { class: 'muted' }, '이번 주에는 훈수가 잡아낸 실수가 없어요. 훈수를 켜고 두면 여기에 모여요.'));
