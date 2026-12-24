@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k1FvgUpt8kGa1JSTmMyzg94bAhS0NWaOx914bGqequc='; style-src 'sha256-BIcO2ogCZJ201b3v3Mpri+ofrnTdrT3AgKElb5d2QGQ='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XCw63y7f+uefwwVSXbWdmdXS8oN9PFr1NAp6MFFRksc='; style-src 'sha256-0AIpQeqlv1HELhpbMFUI17xeDSMoeoZKT4Mj2A2EkX4='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -905,7 +905,7 @@ body:has(#sheet.mid:not([hidden])) .rest-card { visibility: hidden; } .rest-btns
 .toast { top: calc(var(--hd) + 10px + env(safe-area-inset-top)); border: 3px solid #4a3b2b; padding: 12px 18px; font-size: calc(17*var(--u)); max-width: 92vw; }
 .t5 { display: flex; align-items: center; gap: 12px; text-align: left; } .t5 > span:first-child svg { display: block; } .t5 b, .t5 small { display: block; } .t5 small { color: var(--ink-2); font-size: .8em; }
 .sheet.opts .sheet-actions { display: contents; } .sheet.opts .sheet-actions .btn { margin-top: 9px; } .sheet.opts .sheet-body { order: 1; } .sheet.opts .btn:not([aria-pressed]) { order: 2; }
-.nzlks { flex: 1 0 100%; text-align: center; } .nzlk { min-height: 42px; padding: 0 18px; border: 0; background: none; color: #8a5a2b; font: 800 17px var(--sans); }
+.nzlks { flex: 1 0 100%; } .nzlk { width: 100%; min-height: 50px; padding: 4px 12px; border: 2px solid #4a3828; border-radius: 16px; background: #fff; color: #4a3828; font: 800 18px var(--sans); }
 .sheet.mid.over .sheet-card { width: min(calc(560*var(--u)), 100%); } .sheet.over .sheet-body p { margin: 0 0 9px; }
 .ov-stars { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px; } .ov-stars b { color: #9a6a00; } .ov-stars > span:last-child { color: #17694a; font-weight: 800; }
 .sr { display: inline-flex; gap: 3px; justify-content: center; min-width: 0; } .sr svg { flex: 0 1 25px; width: 25px; min-width: 0; height: auto; fill: none; stroke: #e0a800; stroke-width: 1.2; } .sr .on { fill: #F2B705; }
@@ -1367,7 +1367,7 @@ html body .nzst{z-index:60!important}
 /* ===== 버전·만든이 + 시작 화면 ===== */
 {
   // 버전 = 이 파일을 만든 한국 시각. tools/update_hashes.py가 넣어요 (손으로 고치지 않아요)
-  const BUILD = '26.12.24.09.21';
+  const BUILD = '26.12.24.13.36';
   const ver = `v${BUILD} · 제작 KKAKVIBE`;
   for (const el of document.querySelectorAll('[data-ver]')) el.textContent = ver;
   // 시작 화면: 1초 뒤 저절로, 누르면 바로 넘어감
@@ -5052,7 +5052,7 @@ function growTitle() {
     for (let first = true; ; first = false) {
       r = await Sheet.show({ kicker: '', seal, title: head, over: true, lines: body(), expr: won ? 'happy' : lost ? 'sad' : 'smile', sfx: first ? sfx : null,
         say: kidMode() && first ? (res && res.to > res.from ? `이겼어요! ${rankName(res.to)}${Coach.j(rankName(res.to), '이').slice(rankName(res.to).length)} 됐어요!` : won ? '이겼어요! 정말 잘했어요!' : lost ? '아쉽다! 다시 해 볼까요?' : head) : null,
-        actions: [{ id: 'new', label: '한 판 더', primary: true }, ...(me ? [{ id: 'review', label: '돌아보기' }] : []), { id: 'look', label: '판 보기', link: !!me }] });
+        actions: [{ id: 'new', label: '한 판 더', primary: true }, ...(me ? [{ id: 'review', label: '돌아보기' }] : []), { id: 'look', label: '‹ 장기판으로 돌아가기', link: !!me }] });
       if (r !== 'badge') break;
       if ((await showBadges(newBadges)) === 'see') { stView = 'badge'; openTab('stamps'); return; }
       if (G.over !== o) return;
