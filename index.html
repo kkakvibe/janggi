@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XCw63y7f+uefwwVSXbWdmdXS8oN9PFr1NAp6MFFRksc='; style-src 'sha256-0AIpQeqlv1HELhpbMFUI17xeDSMoeoZKT4Mj2A2EkX4='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HQ9+v3fpZ2QfsVcNuWku4BIbInl3T2iDgLP21iL8VjQ='; style-src 'sha256-UPxvRDxByYv+iljWwaAAZSzOLr9Gz44vZH7pidmkKIo='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -464,7 +464,7 @@ body { background-image: linear-gradient(rgba(120, 95, 60, .07) 1px, transparent
 .splash h1{margin:0;color:#fff;font-size:calc(54*var(--su));font-weight:900;line-height:1.15;letter-spacing:-.02em}
 .splash .sp-dots{display:flex;gap:calc(10*var(--su));height:calc(24*var(--su));margin:0;align-items:center}
 .splash .sp-dots i{width:calc(12*var(--su));height:calc(12*var(--su));border-radius:50%;background:#FFD54A;opacity:1;animation:sp-blink 1s infinite}.splash .sp-dots i:nth-child(2){animation-delay:.2s}.splash .sp-dots i:nth-child(3){animation-delay:.4s}
-.splash .sp-ver{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:max(12px,calc(14*var(--su)));font-weight:600;opacity:.75}
+.splash .sp-ver{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:max(12px,calc(14*var(--su)));font-weight:600;line-height:1.6;opacity:.9}.splash .sp-ver b{font-size:1.35em}@media(max-height:480px){.splash .sp-ver{left:auto;right:calc(18px + env(safe-area-inset-right));bottom:14px;text-align:right}}
 @keyframes sp-blink{0%,100%{opacity:1}50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.splash .sp-dots i{animation:none}}
 .splash .sp-art b { display: grid; place-items: center; box-sizing: border-box; width: calc(128*var(--su)); aspect-ratio: 1; border: 2px solid #c9b58e; background: linear-gradient(#e6d8bb, #e6d8bb) center / 2px 100% no-repeat, linear-gradient(#e6d8bb, #e6d8bb) center / 100% 2px no-repeat; color: var(--han); font: 900 calc(96*var(--su))/1 var(--serif); }
@@ -1367,9 +1367,10 @@ html body .nzst{z-index:60!important}
 /* ===== 버전·만든이 + 시작 화면 ===== */
 {
   // 버전 = 이 파일을 만든 한국 시각. tools/update_hashes.py가 넣어요 (손으로 고치지 않아요)
-  const BUILD = '26.12.24.13.36';
+  const BUILD = '26.12.24.15.10';
   const ver = `v${BUILD} · 제작 KKAKVIBE`;
   for (const el of document.querySelectorAll('[data-ver]')) el.textContent = ver;
+  const sv = document.querySelector('.sp-ver'), svb = document.createElement('b'); svb.textContent = `v${BUILD}`; sv.replaceChildren(svb, document.createElement('br'), '제작 KKAKVIBE');
   // 시작 화면: 1초 뒤 저절로, 누르면 바로 넘어감
   const sp = document.getElementById('splash');
   let gone = false;
