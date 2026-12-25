@@ -1,11 +1,11 @@
 /* 훈수장기 서비스 워커: 처음 한 번 받아 두면 인터넷 없이도 열려요.
    - 이 사이트(같은 주소)의 파일만 보관하고 꺼내 줍니다. 다른 곳으로는 아무 요청도 보내지 않아요.
    - 파일이 바뀌면 VERSION이 바뀌어 새 버전으로 갈아 끼웁니다. */
-const VERSION = '22182836de0d';
+const VERSION = '02d33a7bf8f3';
 const CACHE = 'hunsu-' + VERSION;
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-48.png"];
 // 놀자 친구 그림: 18종 × 옷 5벌
-const FRIENDS = 'tiger rabbit bear cat dog mouse ox dragon snake horse sheep monkey chicken pig frog dino penguin turtle'.split(' ').flatMap(id => [1, 2, 3, 4, 5].map(k => `./friends/${id}-${k}.webp`));
+const FRIENDS = 'tiger rabbit bear cat dog mouse ox dragon snake horse sheep monkey chicken pig frog dino penguin turtle'.split(' ').flatMap(id => [1, 2, 3, 4, 5].map(k => `./friends/${id}-${k}.webp`)).concat(['./photo/old.webp', './photo/yong.webp', './photo/tree.webp', './photo/park.webp']);
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
