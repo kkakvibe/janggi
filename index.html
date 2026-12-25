@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nIhjTtcf4++43pie24s3WKzYD20BvWK/l+iMhe4Bid0='; style-src 'sha256-gJ/cpkMbQxdL+ep8Yo9O68FndFAqH7EUCrH/ICNt1pc='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oGqc+Gb/zn7hvq9jcYN5x70wqCqHRsdd5LovcGfTJLY='; style-src 'sha256-gJ/cpkMbQxdL+ep8Yo9O68FndFAqH7EUCrH/ICNt1pc='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -1217,6 +1217,7 @@ html body .nzst{z-index:60!important}
           <div class="p-row"><div class="p-lab"><b>버전</b></div><b data-ver></b></div>
           <div class="p-row"><div class="p-lab"><b>화면 크기</b></div><b id="p-size"></b></div>
           <div class="p-row"><div class="p-lab"><b>기록이 있는 곳</b><small>이 기기 안에만 저장돼요</small></div></div>
+          <div class="p-row"><div class="p-lab"><b>출처</b><small>규칙(점수, 덤, 반복수): 대한장기협회 대국 규칙을 참고했어요 · 포진: 한국민족문화대백과사전 등을 참고해 새로 썼어요 · 퍼즐과 수업: 새로 만들고, 외통 문제의 답은 공개 장기 엔진 Fairy-Stockfish와 비교해 확인했어요. 엔진은 앱에 들어 있지 않아요 · 목소리: 이 기기의 한국어 음성 · 이 앱은 대한장기협회의 공식 앱이 아니에요</small></div></div>
         </section>
     </div></div>
   </section>
@@ -1359,7 +1360,7 @@ html body .nzst{z-index:60!important}
 /* ===== 버전·만든이 + 시작 화면 ===== */
 {
   // 버전 = 이 파일을 만든 한국 시각. tools/update_hashes.py가 넣어요 (손으로 고치지 않아요)
-  const BUILD = '26.12.25.21.40';
+  const BUILD = '26.12.25.21.51';
   const ver = `v${BUILD} · 제작 KKAKVIBE`;
   for (const el of document.querySelectorAll('[data-ver]')) el.textContent = ver;
   const sv = document.querySelector('.sp-ver'), svb = document.createElement('b'); svb.textContent = `v${BUILD}`; sv.replaceChildren(svb, document.createElement('br'), '제작 KKAKVIBE');
