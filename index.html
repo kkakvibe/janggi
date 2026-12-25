@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HQ9+v3fpZ2QfsVcNuWku4BIbInl3T2iDgLP21iL8VjQ='; style-src 'sha256-UPxvRDxByYv+iljWwaAAZSzOLr9Gz44vZH7pidmkKIo='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nIhjTtcf4++43pie24s3WKzYD20BvWK/l+iMhe4Bid0='; style-src 'sha256-gJ/cpkMbQxdL+ep8Yo9O68FndFAqH7EUCrH/ICNt1pc='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -390,14 +390,7 @@ body.kid .log { display: none; }
 /* 미니 장기 */
 .mini-menu { display: grid; gap: 14px; }
 .mini-head h2 { font-size: 24px; }
-.pw-card { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: #f1f8ee; border-color: #c4dfbd; }
-.pw-art { display: flex; align-items: center; gap: 6px; }
-.pw-vs { font: 800 18px var(--serif); color: var(--ink-3); }
-.pw-txt h3, .pz-card h3 { font-size: 21px; }
-.pw-txt p { margin: 4px 0; }
-.pw-go { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
-.pw-go .seg { flex: 0 0 auto; }
-@media (max-width: 560px) { .pw-card { grid-template-columns: 1fr; } }
+.pz-card h3 { font-size: 21px; }
 .pz-row { display: grid; grid-template-columns: 60px 1fr; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px dashed var(--line); }
 .pz-g { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 15px; }
 .pz-btns { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -990,13 +983,6 @@ html body :is(nav.stab,nav.btabs) button{font-size:13px!important;letter-spacing
   body.kid #strip { align-self: stretch; }
 }
 /* 졸 대결: 판을 미리 보여 주기 */
-.pw-card { box-sizing: border-box; min-height: calc((100dvh - var(--hd) - var(--tb) - 106px)/var(--z)); padding: calc(18*var(--cu)); gap: calc(20*var(--cu)); }
-#mini-menu:has(.pw-card) { zoom: 1; } #mini-menu:has(.pw-card) .pw-card { min-height: calc(100dvh - var(--hd) - var(--tb) - 106px); }
-.pw-card .pw-art { display: block; margin: 0 auto; pointer-events: none; max-width: none; }
-.pw-card .pw-txt h3 { font-size: calc(28*var(--cu)); } .pw-card .pw-txt p { font-size: calc(18*var(--cu)); line-height: 1.5; }
-.pw-card .pw-go { margin-top: calc(14*var(--cu)); } .pw-card .pw-go .btn { flex: 1; min-height: calc(58*var(--cu)); font-size: calc(20*var(--cu)); } .pw-card .pw-go .seg-b { min-height: calc(50*var(--cu)); padding: 0 calc(18*var(--cu)); font-size: calc(17*var(--cu)); }
-@media (orientation: portrait), (max-width: 699px) { .pw-card { grid-template-columns: 1fr; align-content: center; } .pw-card .pw-art { width: min(100%, calc((100dvh - var(--hd) - var(--tb) - 330*var(--cu) - 90px)*.907)); } }
-@media (orientation: landscape) and (min-width: 700px) { .pw-card { grid-template-columns: auto 1fr; } .pw-card .pw-art { width: calc((100dvh - var(--hd) - var(--tb) - 106px - 40*var(--cu))*.907); min-width: 180px; } }
 /* 큰 태블릿 세로: 규칙·기물·놀이 판을 키우고 설명은 판 아래로 */
 @media (orientation: portrait) and (min-width: 880px) {
   :is(.lesson-view, #tab-pieces, #mini-view) .lesson-grid { display: flex; flex-direction: column; align-items: stretch; }
@@ -1103,6 +1089,12 @@ html body .st-g{flex:1!important;grid-template-columns:repeat(9,minmax(0,1fr))!i
 html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]){height:44px!important;font-size:17px!important;border-radius:14px!important;box-shadow:0 3px 0 #0003!important}html body .st-b>button.w{flex-basis:110px!important;font-size:16px!important;border-width:2px!important;box-shadow:none!important}html body .st-w{gap:10px!important}html body .st-l{grid-auto-rows:minmax(74px,auto)!important;gap:6px!important}html body .st-l>button{padding:3px 9px!important;border-width:1.5px!important;border-radius:12px!important}html body .st-l em{font-size:12px!important}html body .st-l b{font-size:14.5px!important}html body .st-l i{font-size:13px!important}html body .st-d{gap:5px!important;padding:8px 10px!important;border-radius:14px!important}html body .st-d>span{font-size:12px!important;padding:2px 9px!important}html body .st-d h3{font-size:16px!important}html body .st-d>div{min-height:0!important;padding:5px!important;font-size:23px!important;border-radius:12px!important}html body .st-d p{font-size:13px!important;line-height:1.4!important}html body .st-o{width:58px!important;height:58px!important;font-size:32px!important}html body .st-j{font-size:12px!important}html body .st-j b{font-size:30px!important}html body .st-d svg{width:46px!important;margin:-5px!important}html body .st-d img{width:42px!important;height:42px!important}}
 :root{--sta:#4A3828;--stl:#F3EBDD;--stb:#EFE7DB}
 html body .nzst{z-index:60!important}
+.mm{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mm section{display:flex;gap:16px;align-items:center;padding:14px 16px;margin:0;min-width:0}.mm-bd{flex:none;width:200px;pointer-events:none}.mm-tx{flex:1;min-width:0}.mm h3{font-size:25px;margin:0 0 6px}.mm p{font-size:17px;line-height:1.45;margin:0 0 6px;word-break:keep-all}.mm .muted{font-size:15px}.mm-go{display:flex;gap:8px;margin-top:8px}.mm-go .btn{flex:1;font-size:18px;white-space:nowrap}.mm-go .seg{flex:none}
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tm>button{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;text-align:left;background:var(--paper-3);border:2px solid var(--line);border-radius:18px;padding:13px 16px;color:var(--ink);font-family:inherit;cursor:pointer}.tm i{font-style:normal;grid-row:1/3;width:46px;height:46px;border-radius:14px;background:var(--ink);color:#fff;font-weight:900;font-size:24px;display:grid;place-items:center}.tm b{font-size:22px}.tm small{grid-column:2/4;font-size:16px;color:var(--ink-2);word-break:keep-all}.tm em{font-style:normal;font-weight:800;font-size:16px;color:#8a5a10;white-space:nowrap}.tm .done{border-color:#e7c35a;background:#fff6d8}
+.tm-h{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}.tm-h h3{font-size:24px;margin:0}.tm-h span{font-size:16px;color:var(--ink-2)}.tc-list h3{font-size:25px;margin:0 0 4px}.tc-list p{font-size:18px;margin:0 0 16px;word-break:keep-all}.tc-list .pz-btns{gap:12px}.tc-list .pz-btn{width:92px;height:92px}#tc-back{justify-self:start;margin:0}
+@media(orientation:portrait){.mm,.tm{grid-template-columns:1fr}}@media(orientation:portrait) and (min-width:700px){.mm-bd{width:min(190px,14.5dvh)}.mm-tx h3{font-size:28px}.mm p{font-size:20px}.mm .muted{font-size:17px}.mm-go .btn{font-size:21px;min-height:54px}.tm b{font-size:26px}.tm small,.tm em{font-size:19px}.tm>button{padding:18px 20px}}
+@media(orientation:portrait) and (max-width:699px){.mm{gap:9px}.mm section{padding:9px 10px;gap:11px}.mm-bd{width:104px}.mm h3{font-size:19px;margin-bottom:2px}.mm p{font-size:14px;margin:0 0 3px}.mm .muted{font-size:13px}.mm-go{margin-top:4px}.mm-go .btn,.mm-go .seg-b{font-size:14.5px;min-height:44px;padding:4px 8px}.tm{gap:8px}.tm>button{padding:9px 11px;gap:1px 11px}.tm i{width:36px;height:36px;font-size:19px;border-radius:11px}.tm b{font-size:18px}.tm small,.tm em{font-size:14px}.tm-h h3{font-size:20px}.tm-h span{font-size:14px}.tc-list .pz-btn{width:68px;height:72px}}
+@media(max-height:480px){.mm section{padding:8px 12px;gap:12px}.mm-bd{width:118px}.mm h3{font-size:18px;margin:0}.mm p{font-size:14px;margin:0 0 2px}.mm .muted{font-size:13px}.mm-go .btn{font-size:15px}}
 </style>
 </head>
 <body>
@@ -1367,7 +1359,7 @@ html body .nzst{z-index:60!important}
 /* ===== 버전·만든이 + 시작 화면 ===== */
 {
   // 버전 = 이 파일을 만든 한국 시각. tools/update_hashes.py가 넣어요 (손으로 고치지 않아요)
-  const BUILD = '26.12.24.15.10';
+  const BUILD = '26.12.25.21.40';
   const ver = `v${BUILD} · 제작 KKAKVIBE`;
   for (const el of document.querySelectorAll('[data-ver]')) el.textContent = ver;
   const sv = document.querySelector('.sp-ver'), svb = document.createElement('b'); svb.textContent = `v${BUILD}`; sv.replaceChildren(svb, document.createElement('br'), '제작 KKAKVIBE');
@@ -1952,16 +1944,16 @@ const J = (() => {
     }
   }
 
-  // 난이도 사다리 (대국 실험으로 맞춤: 아래 네 단계는 한 단계 위가 약 70~80% 이김)
+  // 난이도 사다리: 컴퓨터끼리 80판씩 두게 해서 한 단계 위가 80~91% 이기게 맞춤
   const AI_LEVELS = [
     { name: '새싹', note: '장기를 처음 만나는 아이용 · 잡을 수 있어도 자주 안 잡아요', greedy: true, noise: 300, blunder: 0.35, shy: 0.6, mercy: true, time: 300 },
-    { name: '입문', note: '처음 배우는 단계 · 실수를 많이 해요', greedy: true, noise: 260, blunder: 0.25, mercy: true, time: 400 },
-    { name: '초급', note: '잡을 수 있으면 바로 잡아요 · 앞서면 조금 봐줘요', greedy: true, noise: 80, blunder: 0.12, mercy: true, time: 400 },
-    { name: '중급', note: '가끔 되잡기를 생각해요', greedy: true, careful: 0.35, noise: 100, blunder: 0.1, time: 500 },
-    { name: '상급', note: '주고받기를 자주 계산해요', greedy: true, careful: 0.65, noise: 100, blunder: 0.06, time: 500 },
-    { name: '고수', note: '주고받기를 꼼꼼히 계산해요', depth: 1, noise: 160, blunder: 0.08, time: 600 },
+    { name: '입문', note: '처음 배우는 단계 · 실수를 많이 해요', greedy: true, noise: 280, blunder: 0.31, shy: 0.33, mercy: true, time: 400 },
+    { name: '초급', note: '잡을 수 있으면 자주 잡아요 · 앞서면 조금 봐줘요', greedy: true, noise: 200, blunder: 0.2, mercy: true, time: 400 },
+    { name: '중급', note: '가끔 되잡기를 생각해요', greedy: true, careful: 0.25, noise: 100, blunder: 0.11, time: 500 },
+    { name: '상급', note: '주고받기를 자주 계산해요', greedy: true, careful: 0.6, noise: 100, blunder: 0.07, time: 500 },
+    { name: '고수', note: '주고받기를 꼼꼼히 계산해요', depth: 1, noise: 190, blunder: 0.09, time: 600 },
     { name: '달인', note: '가끔 두 수 앞을 읽어요', depth: 1, deeper: 0.5, noise: 80, blunder: 0.03, time: 900 },
-    { name: '최고', note: '있는 힘껏 둬요', depth: 8, time: 3500 },
+    { name: '최고', note: '늘 두 수 앞을 읽고 실수하지 않아요', depth: 2, noise: 40, time: 1200 },
   ];
 
 
@@ -1992,13 +1984,13 @@ const Forms = (() => {
   const mirrorStep = s => ({ ...s, from: SQ(J.RR(s.from), 8 - J.CC(s.from)), to: SQ(J.RR(s.to), 8 - J.CC(s.to)) });
   const mirrorSq = s => SQ(J.RR(s), 8 - J.CC(s));
 
-  // 나무위키 ‘귀마 포진의 예시’ 도면 (상마상마): 변졸 열기 → 진마 → 진마 뒤 포를 면으로, 귀마는 집에 대기
+  // 귀마 (상마상마): 변졸 열기 → 진마 → 진마 뒤 포를 면으로, 귀마는 집에 대기
   const GWIMA_L = [
     st('졸', [6, 0], [6, 1], '졸 열기', '왼쪽 끝 졸을 옆으로 한 칸 비켜요. 왼쪽 차가 앞으로 나갈 길이 열려요.'),
     st('마', [9, 7], [7, 6], '진마 올리기', '바깥쪽 마(진마)를 먼저 올려요. 궁성 귀로 들어갈 안쪽 마보다 진마를 먼저 올려, 포가 넘어갈 다리를 만드는 게 좋아요.'),
     st('포', [7, 7], [7, 4], '면포 놓기', '진마 뒤에 있던 포가 진마를 다리 삼아 넘어가 궁 바로 앞(면)에 자리 잡아요. 면포는 궁을 막는 방패이자 상대 한가운데를 노리는 대포예요. 안쪽 마(귀마)는 아직 집에서 기다려요.'),
   ];
-  // 나무위키 ‘원앙마의 예시’ 도면 (마상상마): 왼쪽 마를 다리로 면포 → 중앙마 → 진마 → 찻길
+  // 원앙마 (마상상마): 왼쪽 마를 다리로 면포 → 중앙마 → 진마 → 찻길
   const WONANG = [
     st('마', [9, 1], [7, 2], '왼쪽 마 올리기', '왼쪽 마를 앞으로 올려요. 이 마가 포의 다리가 되고, 곧 한가운데로 들어갈 거예요.'),
     st('포', [7, 1], [7, 4], '면포 놓기', '왼쪽 포가 방금 올린 마를 다리 삼아 넘어가 궁 바로 앞(면)에 자리 잡아요.'),
@@ -2043,7 +2035,7 @@ const Forms = (() => {
         { charim: '마상마상', label: '오른상차림', steps: GWIMA_L.map(mirrorStep), mirror: true },
       ],
       summary: '가장 많이 쓰는 포진이에요. 진마를 먼저 올리고, 그 마를 다리 삼아 포를 면에 놓아요. 안쪽 귀마는 상황을 보며 나중에 궁성 귀로 올려요.',
-      pros: ['장기를 두는 사람 대부분이 쓰는 기본 포진이라 배울 자료가 가장 많아요.', '공격과 수비의 균형이 좋아 처음 배우기에 알맞아요.'],
+      pros: ['장기를 두는 사람 대부분이 쓰는 기본 포진이라 배울 자료가 가장 많아요.', '공격과 수비의 균형이 좋아 처음 배우기에 알맞아요.', '한국민족문화대백과사전에서도 처음 배우는 사람에게 권하는 포진이에요.'],
       cons: ['좌우 모양이 달라서, 진마 쪽을 지켜 주는 기물이 적어 약점이 되기 쉬워요.', '귀마를 너무 일찍 올리면 먼저 두는 쪽의 이점을 잃기 쉽다고 해요.'],
       weak: { future: [[9, 2, 7, 3]], marks: [[7, 6, 'danger']], text: '초록 화살표는 귀마가 나중에 들어갈 궁성 귀예요. 빨간 원의 진마는 지켜 주는 기물이 없어서 상대가 노리기 쉬워요.' },
       detect: [[[H, 7, 6], [C, 7, 4], [H, 9, 2]], [[H, 7, 6], [C, 7, 4], [H, 7, 3]], [[H, 7, 2], [C, 7, 4], [H, 9, 6]], [[H, 7, 2], [C, 7, 4], [H, 7, 5]]],
@@ -2053,7 +2045,7 @@ const Forms = (() => {
       meaning: '원앙은 늘 짝지어 다니는 새예요. 두 마가 짝을 이뤄 서로 지켜 줘서 원앙마예요.',
       variants: [{ charim: '마상상마', label: '안상차림', steps: WONANG }],
       summary: '처음에는 수비를 단단히 하다가, 포진을 다 갖춘 뒤 졸을 밀어 천천히 압박하는 포진이에요. 원앙을 어느 쪽에 차리느냐에 따라 좌원앙마·우원앙마로 나누기도 해요.',
-      pros: ['짜임새가 좋아 수비가 튼튼해요.', '중앙마를 두 상과 진마가 함께 지켜서 쉽게 뚫리지 않아요.', '진마도 중앙마가 지켜 줘서 귀마보다 진마 쪽이 튼튼해요.'],
+      pros: ['짜임새가 좋아 수비가 튼튼해요.', '한국민족문화대백과사전에서도 처음 배우는 사람에게 권하는 포진이에요.', '중앙마를 두 상과 진마가 함께 지켜서 쉽게 뚫리지 않아요.', '진마도 중앙마가 지켜 줘서 귀마보다 진마 쪽이 튼튼해요.'],
       cons: ['포진을 다 차리는 데 수가 걸리고, 초반에는 수비 위주로 두게 돼요.'],
       weak: { protect: [[6, 4, 7, 6], [7, 6, 6, 4], [9, 2, 6, 4], [9, 6, 6, 4]], text: '파란 화살표가 서로 지켜 주는 길이에요. 중앙마를 잡아도 진마나 상이 되잡을 수 있어요.' },
       detect: [[[H, 6, 4], [H, 7, 6], [C, 7, 4]], [[H, 6, 4], [H, 7, 2], [C, 7, 4]]],
@@ -2891,6 +2883,13 @@ const Profile = (() => {
     n('run7', '꾸준함', '일주일 연속', '恒', '#9a5a1a', '7일 연달아 장기 하기', S_('dayBest'), 7),
     n('days30', '꾸준함', '한 달', '月', '#6a4a8a', '30일 동안 장기 하기', S_('days'), 30),
     n('days100', '꾸준함', '백 일', '年', '#3a2a5a', '100일 동안 장기 하기', S_('days'), 100),
+    // 새 놀이 (순서를 바꾸지 않고 뒤에만 더해요)
+    n('duel-h', '놀이', '마 대결 첫 승', '馬', '#8a5a2b', '마 대결에서 처음 이기기', c => c.duel.h[0], 1),
+    n('duel-c', '놀이', '포 대결 첫 승', '包', '#a8740f', '포 대결에서 처음 이기기', c => c.duel.c[0], 1),
+    n('duel10', '놀이', '대결 대장', '鬪', '#17694a', '마 대결과 포 대결에서 모두 10번 이기기', c => c.duel.h[0] + c.duel.c[0], 10),
+    n('fin3', '놀이', '마무리 박사', '終', '#b42318', '외통 마무리 세 단계를 모두 성공하기', c => [1, 2, 3].filter(i => c.mini['tcf' + i]).length, 3),
+    n('pin8', '놀이', '묶기 박사', '縛', '#5a3f8f', '전술 퍼즐 ‘묶기’를 모두 풀기', c => Tactics.LIST.filter(z => z.kind === 'pin' && c.mini[z.id]).length, 8),
+    n('mate38', '놀이', '세 수 앞', '深', '#173f70', '전술 퍼즐 ‘세 수로 외통’을 모두 풀기', c => Tactics.LIST.filter(z => z.kind === 'mate3' && c.mini[z.id]).length, 8),
   ];
 
   /* ---- 데이터 ---- */
@@ -2898,7 +2897,7 @@ const Profile = (() => {
   let seq = 0;
   function newChar(name, animal, color, kid) {
     return { id: 'c' + Date.now().toString(36) + (seq++), name: cleanName(name) || '나', animal: ANIMALS.some(a => a.id === animal) ? animal : 'tiger', color: COLORS.includes(color) ? color : COLORS[3], created: Date.now(), rank: { r: 0, p: 0 }, stats: blankStats(), games: [], badges: {},
-      kid: kid !== false, prefs: null, daily: null, stickers: {}, mini: {}, pawn: { w: 0, l: 0 }, days: {}, stars: 0, starTotal: 0, stamps: [], bg: 0, gear: '', wear: 0, made: false, open: false, bookWon: false };
+      kid: kid !== false, prefs: null, daily: null, stickers: {}, mini: {}, pawn: { w: 0, l: 0 }, duel: { h: [0, 0], c: [0, 0] }, days: {}, stars: 0, starTotal: 0, stamps: [], bg: 0, gear: '', wear: 0, made: false, open: false, bookWon: false };
   }
   // 이름: 제어문자 제거, 앞뒤 공백 정리, 8글자까지 (화면에는 textContent로만 씀)
   function cleanName(s) {
@@ -2930,6 +2929,7 @@ const Profile = (() => {
     o.stickers = cleanMap(c.stickers, STICKER_RE, 9999);
     o.mini = cleanMap(c.mini, /^[a-z][a-z0-9]{0,7}$/, 3);
     o.pawn = { w: int(c.pawn && c.pawn.w, 0, 1e6, 0), l: int(c.pawn && c.pawn.l, 0, 1e6, 0) };
+    for (const k of ['h', 'c']) o.duel[k] = [0, 1].map(i => int(c.duel && Array.isArray(c.duel[k]) ? c.duel[k][i] : 0, 0, 1e6, 0));
     o.days = cleanDays(c.days);
     o.stars = int(c.stars, 0, 999, 0); o.starTotal = int(c.starTotal, 0, 1e7, 0);
     if (Array.isArray(c.stamps)) o.stamps = c.stamps.slice(0, 3000).filter(x => x && typeof x === 'object').map(x => ({ t: int(x.t, 0, 4e12, 0), p: int(x.p, 0, 6, 0), ...(x.h === 1 ? { h: 1 } : {}) }));
@@ -2938,11 +2938,11 @@ const Profile = (() => {
   const DAY = /^\d{4}-\d{2}-\d{2}$/;
   function cleanMap(m, re, max) {
     const o = {};
-    if (m && typeof m === 'object' && !Array.isArray(m)) for (const k of Object.keys(m).slice(0, 64)) if (re.test(k) && Number.isInteger(m[k]) && m[k] >= 0 && m[k] <= max) o[k] = m[k];
+    if (m && typeof m === 'object' && !Array.isArray(m)) for (const k of Object.keys(m).slice(0, 400)) if (re.test(k) && Number.isInteger(m[k]) && m[k] >= 0 && m[k] <= max) o[k] = m[k];
     return o;
   }
   // 설정: 정해진 이름·모양만 남김 (값의 뜻은 화면 쪽에서 다시 확인)
-  const PREF_KEYS = { mode: 's', aiLevel: 'n', mySide: 'n', myCharim: 's', oppCharim: 's', goal: 's', bikjang: 's', glyph: 's', coach: 'a', freq: 'n', gameLen: 'n', voice: 'b', sfx: 'b', taps: 'b', celebrate: 'b', intro: 'b', lessMotion: 'b', vhigh: 'b', vname: 's', restMin: 'n', stampRate: 'n', tspd: 'n', restSet: 'n', restMode: 's', pawnLv: 'n' };
+  const PREF_KEYS = { mode: 's', aiLevel: 'n', mySide: 'n', myCharim: 's', oppCharim: 's', goal: 's', bikjang: 's', bk2: 'b', bikSeen: 'b', hLv: 'n', cLv: 'n', finLv: 'n', glyph: 's', coach: 'a', freq: 'n', gameLen: 'n', voice: 'b', sfx: 'b', taps: 'b', celebrate: 'b', intro: 'b', lessMotion: 'b', vhigh: 'b', vname: 's', restMin: 'n', stampRate: 'n', tspd: 'n', restSet: 'n', restMode: 's', pawnLv: 'n' };
   function cleanPrefs(p) {
     if (!p || typeof p !== 'object' || Array.isArray(p)) return null;
     const o = {};
@@ -3461,6 +3461,69 @@ const Kid = (() => {
 /* ===== 콘텐츠 확장: 전술 퍼즐 =====
    진짜 장기판 상황에서 이기는 수 찾기. 정답 수를 적어 두지 않고 장기 엔진이 판정해서, 정답이 여러 개여도 맞다고 함.
    배치는 tools 없이 앱 엔진으로 자동 생성한 뒤, 모든 문제에 정답이 있는지 검증했음 (2026-12-22) */
+/* ===== 미니 장기: 마·포 대결(먼저 셋 잡기)과 외통 마무리 ===== */
+const Duel = (() => {
+  'use strict';
+  const { K, A, H, C, R, P, CHO, HAN, SQ, RR, CC } = J, F = J.from, T = J.to;
+  const VAL = { [A]: 3, [H]: 5, [C]: 7, [R]: 13, [P]: 2, [J.E]: 3 }, NEED = 3, TOTAL = 7, PLIES = 80;
+  const BACK = { h: [[9, 2, H], [9, 6, H]], c: [[7, 1, C], [7, 7, C]] };
+  const mk = list => { const p = new J.Pos(); for (const [r, c, t] of list) p.b[SQ(r, c)] = t; p.side = CHO; p.rehash(); return p; };
+  const start = k => mk([1, -1].flatMap(sd => [...BACK[k], ...[0, 2, 4, 6, 8].map(c => [6, c, P])].map(([r, c, t]) => [sd > 0 ? r : 9 - r, c, t * sd])));
+  const moves = (p, side = p.side, caps = false) => { const o = []; p.gen(side, caps, o); return o; };
+  const lost = p => { let a = 0, b = 0; for (const v of p.b) if (v > 0) a++; else if (v < 0) b++; return [TOTAL - a, TOTAL - b]; };   // [내가 잃은 수, 내가 잡은 수]
+  function result(p, ply = 0) {
+    const [a, b] = lost(p);
+    if (b >= NEED) return { winner: CHO, why: 'three' };
+    if (a >= NEED) return { winner: HAN, why: 'three' };
+    if (ply >= PLIES || !moves(p).length) return { winner: b > a ? CHO : a > b ? HAN : 0, why: 'count' };
+    return null;
+  }
+  const after = (p, m) => { const x = p.clone(); x.make(m); return x; };
+  function value(p) { const [a, b] = lost(p); let v = (b - a) * 8; for (let i = 0; i < 90; i++) if (p.b[i] === P) v += (9 - RR(i)) * .08; else if (p.b[i] === -P) v -= RR(i) * .08; return v; }
+  function search(p, d, a, b) {
+    const r = result(p); if (r) return r.winner * (1000 + d) * p.side;
+    if (!d) return value(p) * p.side;
+    for (const m of moves(p)) { p.make(m); const v = -search(p, d - 1, -b, -a); p.unmake(); if (v > a) a = v; if (a >= b) break; }
+    return a;
+  }
+  // 쉬움: 절반은 아무 수나 · 보통: 두 수 앞을 읽고 가끔 실수
+  function ai(p, lv) {
+    const ms = moves(p); if (!ms.length) return null;
+    if (Math.random() < (lv ? .2 : .5)) return ms[Math.random() * ms.length | 0];
+    let best = null, bv = -1e9;
+    for (const m of ms) { p.make(m); const v = -search(p, lv ? 1 : 0, -1e9, 1e9) + Math.random() * .4; p.unmake(); if (v > bv) { bv = v; best = m; } }
+    return best;
+  }
+  // 상대가 다음 수에 셋째를 잡는 수 (없으면 null)
+  const danger = (p, m) => { const a = after(p, m); if (result(a) || lost(a)[0] < NEED - 1) return null; return moves(a, HAN, true)[0] ?? null; };
+  // 지켜 주는 기물 없이 노려지는 내 기물 가운데 가장 큰 것
+  function threat(p) {
+    let best = null;
+    for (const m of moves(p, HAN, true)) { const a = after(Object.assign(p.clone(), { side: HAN }), m); if (moves(a, CHO, true).some(x => T(x) === T(m))) continue; if (!best || VAL[p.b[T(m)]] > VAL[p.b[T(best)]]) best = m; }
+    return best;
+  }
+  // 외통 마무리: 단계마다 정해진 기물을 아무 자리에나 놓고 시작 (바로 장군이거나 한 수 외통인 판은 버림)
+  const FIN = { 1: { my: [R, R], op: [], par: 3, max: 10, say: '차 두 대로 두 줄을 막아요. 상대 궁이 갈 곳을 하나씩 없애 봐요.' },
+    2: { my: [R, R], op: [A], par: 4, max: 12, say: '사가 궁을 지키고 있어요. 차 두 대로 갈 곳을 줄여 봐요.' },
+    3: { my: [R, P, P], op: [], par: 7, max: 20, say: '졸 두 개를 궁성으로 데려가 차를 도와요. 졸은 뒤로 못 가요.' } };
+  function finStart(lv) {
+    const n = x => Math.random() * x | 0, f = FIN[lv];
+    for (;;) {
+      const p = new J.Pos(), put = (q, t) => { if (p.b[q]) return false; p.b[q] = t; return true; };
+      const hc = 3 + n(3), cc = [3, 4, 5].filter(c => c !== hc)[n(2)];
+      let ok = put(SQ(n(3), hc), -K) && put(SQ(8 + n(2), cc), K);
+      for (const t of f.op) ok = ok && put(SQ(n(3), 3 + n(3)), -t);
+      for (const t of f.my) ok = ok && put(t === P ? SQ(4 + n(2), 2 + n(5)) : SQ(4 + n(6), n(9)), t);
+      if (!ok) continue;
+      p.side = CHO; p.rehash();
+      if (p.inCheck(HAN) || p.inCheck(CHO) || Coach.mateInOne(p).length || Coach.threatsAgainst(p, CHO).length) continue;
+      return p;
+    }
+  }
+  const finStars = (lv, used, hinted) => Math.min(hinted ? 2 : 3, used <= FIN[lv].par ? 3 : used <= FIN[lv].par + 3 ? 2 : 1);
+  return { start, moves, lost, result, after, ai, danger, threat, FIN, finStart, finStars, NEED, PLIES };
+})();
+
 const Tactics = (() => {
   'use strict';
   const { K, CHO, SQ } = J;
@@ -3501,18 +3564,36 @@ const Tactics = (() => {
     ['mate2', '07+6 08+6 14-2 15-1 58-5 93+1'],
     ['mate2', '04-1 14-2 25+6 37+6 85+1'],
     ['mate2', '03+4 04-1 13+6 15-2 22-3 23+6 85+1'],
-    ['mate2', '04-1 14-2 21+6 25-2 33+6 74+1'],
+    ['mate2', '05-2 15-1 22+6 41+6 83+1'], // 빅장으로 비길 수 있던 문제를 바꿈
     ['mate2', '05-2 23-2 24-1 30+6 37+6 85+1'],
     ['mate2', '10-3 14-1 15-2 26+6 53+6 93+1'],
     ['mate2', '05-2 14-2 15-1 38-3 47+6 57+6 83+1'],
     ['mate2', '04-2 14-2 15-1 21-4 38+4 42+4 57+4 84+1'],
+    ['pin', '24-1 34-3 42+5 48+6 52+7 93+1'],
+    ['pin', '14-2 25-1 26-4 63+7 68+6 74+1'],
+    ['pin', '23-1 27-4 54+7 67-7 84+1 88+6'],
+    ['pin', '00+6 18-4 22-5 25-1 68-7 84+1'],
+    ['pin', '13-1 14-5 32-7 46+6 56+7 84+1'],
+    ['pin', '15-4 24-1 28+4 41+7 68-7 83+6 93+1'],
+    ['pin', '03-1 24-2 46+6 53+7 63-4 85+1 88+5'],
+    ['pin', '14-1 23-4 25-2 34+4 36-7 50+6 83+1'],
+    ['mate3', '03-2 24-1 32+6 33+6 83+1'],
+    ['mate3', '10+6 13-2 15-1 53+3 83+1'],
+    ['mate3', '11-3 20+6 23+3 24-1 93+1'],
+    ['mate3', '03-1 17+4 25+4 58+6 95+1'],
+    ['mate3', '13-1 14+3 27+4 40+6 95+1'],
+    ['mate3', '05-1 14+3 28+6 45+3 73+1'],
+    ['mate3', '14+4 23-1 48+6 66-3 85+1'],
+    ['mate3', '13+6 24-1 35+5 51+4 83+1'],
   ];
   const CHAPTERS = [
     { kind: 'mate1', name: '한 수로 외통', sub: '궁이 도망갈 곳이 없게!', say: '한 수 만에 상대 궁이 어디로도 못 가게 만들어요.' },
     { kind: 'free', name: '공짜로 잡기', sub: '지켜 주는 기물이 없는 걸 잡아요', say: '잡아도 되잡히지 않는 상대 기물을 찾아서 잡아요.' },
     { kind: 'fork', name: '양걸이', sub: '한 수로 두 개를 노려요', say: '한 수로 상대 기물 두 개를 함께 노려요. 내 기물이 잡히지 않는 자리여야 해요.' },
     { kind: 'defend', name: '지키기', sub: '잡히려는 기물을 살려요', say: '상대가 내 기물을 노리고 있어요. 도망가거나, 지켜 주거나, 막아서 살려요.' },
+    { kind: 'pin', name: '묶기', sub: '움직이면 궁이 위험해서 꼼짝 못 해요', say: '상대 기물이 꼼짝 못 하게 묶어요. 비키면 궁이 잡히는 자리를 찾아요.' },
     { kind: 'mate2', name: '두 수로 외통', sub: '장군, 그리고 외통!', say: '먼저 장군을 불러요. 상대가 피하면 한 수 만에 외통을 만들어요.' },
+    { kind: 'mate3', name: '세 수로 외통', sub: '세 수 앞을 내다봐요', say: '장군을 이어서 불러요. 세 수 만에 외통을 만들어요.' },
   ];
   const NM = { 2: '사', 3: '상', 4: '마', 5: '포', 6: '차', 7: '졸' };
   const LIST = RAW.map(([kind, code], i) => ({ id: 'tc' + String(i + 1).padStart(2, '0'), kind,
@@ -3538,16 +3619,22 @@ const Tactics = (() => {
       return rs.length > 0 && rs.every(r => Coach.mateInOne(after(a, r)).length > 0);
     },
   };
+  // 묶인 기물: 그 기물이 없으면 궁이 장군을 받음
+  const pinned = (p, sq) => { const side = p.b[sq] > 0 ? 1 : -1; if (p.inCheck(side)) return false; const c = p.clone(); c.b[sq] = 0; c.rehash(); return c.inCheck(side); };
+  const pinnedBy = (pos, m) => { const a = after(pos, m); for (let q = 0; q < 90; q++) if (a.b[q] < -2 && a.b[q] > -7 && !pinned(pos, q) && pinned(a, q) && !a.legalFrom(q).length) return q; return -1; };
+  JUDGE.pin = (pos, m) => { const a = after(pos, m); return !pos.b[J.to(m)] && !a.inCheck(a.side) && hangs(a, J.to(m)) <= 0 && pinnedBy(pos, m) >= 0; };
+  const wins2 = p => Coach.mateInOne(p).length > 0 || p.legalMoves().some(x => JUDGE.mate2(p, x));
+  JUDGE.mate3 = (pos, m) => { const a = after(pos, m); if (!a.inCheck(a.side)) return false; const rs = a.legalMoves(); return rs.length > 0 && rs.every(r => wins2(after(a, r))); };
   const solutions = (kind, pos) => pos.legalMoves().filter(m => JUDGE[kind](pos, m));
   // 두 수 외통에서 한이 받는 수: 외통 답이 가장 적게 남는 수
-  const bestReply = a => a.legalMoves().map(r => ({ r, n: Coach.mateInOne(after(a, r)).length })).sort((x, y) => x.n - y.n)[0].r;
+  const bestReply = (a, left = 1) => a.legalMoves().map(r => { const b = after(a, r), n = Coach.mateInOne(b).length; return { r, n: left === 1 ? n : n ? 100 + n : solutions('mate2', b).length }; }).sort((x, y) => x.n - y.n)[0].r;
   // 틀린 수를 쉬운 말로 (판에 보여 줄 화살표 포함)
   function whyWrong(kind, pos, m) {
     const a = after(pos, m), to = J.to(m), cap = pos.b[to];
-    if (kind === 'mate1' || kind === 'mate2') {
-      if (!a.inCheck(a.side)) return { text: kind === 'mate2' ? '먼저 장군을 불러요. 궁을 바로 노리는 수예요.' : '장군이 아니에요. 궁을 바로 노리는 수를 찾아요.', arrows: [] };
+    if (/^mate/.test(kind)) {
+      if (!a.inCheck(a.side)) return { text: kind !== 'mate1' ? '먼저 장군을 불러요. 궁을 바로 노리는 수예요.' : '장군이 아니에요. 궁을 바로 노리는 수를 찾아요.', arrows: [] };
       const rs = a.legalMoves();
-      const r = kind === 'mate1' ? rs[0] : rs.find(x => !Coach.mateInOne(after(a, x)).length);
+      const r = kind === 'mate1' ? rs[0] : rs.find(x => { const b = after(a, x); return kind === 'mate3' ? !wins2(b) : !Coach.mateInOne(b).length; });
       return { text: kind === 'mate1' ? '장군이지만 이렇게 피할 수 있어요.' : '장군이지만 이렇게 받으면 외통이 안 돼요.', arrows: r ? [{ from: J.from(r), to: J.to(r), kind: 'threat' }] : [] };
     }
     const th = Coach.threatsAgainst(a, CHO);
@@ -3555,6 +3642,11 @@ const Tactics = (() => {
       if (!cap || cap * pos.side > 0) return { text: '잡을 수 있는 상대 기물을 찾아요.', arrows: [] };
       const x = th.find(t => t.sq === to);
       return { text: '그 기물은 지켜지고 있어서 되잡혀요.', arrows: x && x.attacker >= 0 ? [{ from: x.attacker, to, kind: 'threat' }] : [] };
+    }
+    if (kind === 'pin') {
+      const x = th.find(t => t.sq === to);
+      if (x) return { text: '그 자리에서는 내 기물이 잡혀요.', arrows: x.attacker >= 0 ? [{ from: x.attacker, to, kind: 'threat' }] : [] };
+      return { text: a.inCheck(a.side) ? '장군도 좋지만, 이번에는 상대 기물을 묶어 봐요.' : '상대 궁과 상대 기물이 한 줄에 있는 곳을 찾아봐요.', arrows: [] };
     }
     if (kind === 'fork') {
       const x = th.find(t => t.sq === to);
@@ -3572,7 +3664,8 @@ const Tactics = (() => {
   }
   // 별: 한 번에 맞히면 3, 한 번 틀리면 2, 더 틀리면 1. 힌트를 보면 최대 2
   const starsFor = (wrong, hinted) => Math.min(hinted ? 2 : 3, wrong === 0 ? 3 : wrong === 1 ? 2 : 1);
-  return { LIST, CHAPTERS, posOf, after, isMate, JUDGE, solutions, bestReply, whyWrong, titleOf, starsFor };
+  const ORDERED = CHAPTERS.flatMap(ch => LIST.filter(z => z.kind === ch.kind)); // 화면에 나오는 차례
+  return { LIST, ORDERED, pinnedBy, CHAPTERS, posOf, after, isMate, JUDGE, solutions, bestReply, whyWrong, titleOf, starsFor };
 })();
 
 
@@ -3680,7 +3773,7 @@ const Rules = (() => {
       { title: '못 가는 기물은?', text: '궁성 안이라도 X자 줄로 가지 않는 기물은 누구일까요?', pcs: '05-1 14+4 23+3 94+1', opts: ['마와 상', '차와 포', '궁과 사'], answer: 0, why: '마와 상은 궁성 안에서도 원래 길로만 가요.' },
     ] },
     { id: 'bik', glyph: '對', name: '빅장', sub: '궁과 궁이 마주 보면?', pages: [
-      { title: '빅장이 뭐예요?', text: '두 궁이 사이에 아무것도 없이 똑바로 마주 보는 거예요. 상대가 다음 수에 피하지 않으면 대국이 끝나요. 비기거나, 점수로 이긴 쪽을 정해요.', pcs: '04-1 94+1 20-6 80+4', arrows: [ar([9, 4], [0, 4], 'played')] },
+      { title: '빅장이 뭐예요?', text: '두 궁이 사이에 아무것도 없이 똑바로 마주 보는 거예요. 상대가 다음 수에 피하지 않으면 대국이 끝나요. 비기거나, 점수로 이긴 쪽을 정해요. 초급부터는 대국에서도 써요.', pcs: '04-1 94+1 20-6 80+4', arrows: [ar([9, 4], [0, 4], 'played')] },
       { title: '빅장 피하기 · 비켜서기', text: '이기고 있는데 상대가 빅장을 불렀어요. 궁을 옆으로 비켜요.', pcs: '04-1 94+1 50+6', ok: (p, m) => type(p, m) === K && !after(p, m).bikjang(), wrong: '궁이 마주 보지 않게 옆으로 비켜 봐요.', good: '이제 마주 보지 않아요. 계속 둘 수 있어요!' },
       { title: '빅장 피하기 · 막기', text: '두 궁 사이에 내 기물을 놓아도 돼요. 차로 막아 봐요.', pcs: '04-1 94+1 50+6', ok: (p, m) => type(p, m) !== K && !after(p, m).bikjang(), wrong: '이번에는 차를 두 궁 사이에 놓아 봐요.', good: '차가 사이를 막았어요. 빅장이 풀렸어요!' },
       { title: '빅장 부르기', text: '이번에는 내가 불러요. 궁을 옮겨서 상대 궁과 마주 봐요.', pcs: '04-1 93+1 20-6 26-6', ok: (p, m) => after(p, m).bikjang(), wrong: '두 궁이 똑바로 마주 보게 해 봐요.', good: '빅장! 이제 상대가 피해야 해요.' },
@@ -3754,7 +3847,7 @@ const Rules = (() => {
   const kidMode = () => !!cur().kid;
 
   /* ---------- 설정 (키즈/성인 기본값이 다름) ---------- */
-  const BASE = { mode: 'ai', mySide: CHO, myCharim: '마상마상', oppCharim: 'random', goal: '', bikjang: 'off', pawnLv: 0, stampRate: 5, tspd: 1, restSet: 30, vhigh: true, vname: '' };
+  const BASE = { mode: 'ai', mySide: CHO, myCharim: '마상마상', oppCharim: 'random', goal: '', bikjang: 'auto', bk2: true, bikSeen: false, pawnLv: 0, hLv: 0, cLv: 0, finLv: 1, stampRate: 5, tspd: 1, restSet: 30, vhigh: true, vname: '' };
   const KID_DEF = { ...BASE, aiLevel: 0, coach: [1, 2], freq: 1, glyph: 'pic', gameLen: 20, voice: true, sfx: true, taps: true, celebrate: true, intro: true, lessMotion: false, restMin: 30, restMode: 'rest' };
   const ADULT_DEF = { ...BASE, aiLevel: 1, coach: [], freq: 0, glyph: 'hanja', gameLen: 0, voice: false, sfx: true, taps: false, celebrate: false, intro: false, lessMotion: false, restMin: 0, restMode: 'rest' };
   function validPrefs(s, kid) {
@@ -3766,7 +3859,10 @@ const Rules = (() => {
     if (CH_KEYS.includes(s.myCharim)) o.myCharim = s.myCharim;
     if (s.oppCharim === 'random' || CH_KEYS.includes(s.oppCharim)) o.oppCharim = s.oppCharim;
     if (typeof s.goal === 'string' && (s.goal === '' || parseGoal(s.goal))) o.goal = s.goal;
-    if (['off', 'draw', 'score'].includes(s.bikjang)) o.bikjang = s.bikjang;
+    if (['auto', 'draw', 'score'].includes(s.bikjang) || s.bikjang === 'off' && s.bk2 === true) o.bikjang = s.bikjang; // 예전 'off'는 처음 값이라 단계에 맞추기로 바꿔요
+    if (typeof s.bikSeen === 'boolean') o.bikSeen = s.bikSeen;
+    for (const k of ['hLv', 'cLv']) if ([0, 1].includes(s[k])) o[k] = s[k];
+    if ([1, 2, 3].includes(s.finLv)) o.finLv = s.finLv;
     if (['pic', 'hanja', 'hangul'].includes(s.glyph)) o.glyph = s.glyph;
     if (Array.isArray(s.coach)) o.coach = [...new Set(s.coach.filter(x => Number.isInteger(x) && x >= 1 && x <= 5))].sort();
     if ([0, 1, 2].includes(s.freq)) o.freq = s.freq;
@@ -4910,6 +5006,11 @@ function growTitle() {
     const p = pos.b[sq];
     if (G.sel >= 0) {
       const m = J.mv(G.sel, sq);
+      if (G.legal.includes(m) && repBlocked(m)) {
+        Sound.play('no');
+        await Sheet.show({ side: true, title: '같은 자리가 세 번째예요', easy: '같은 수를 자꾸 되풀이하면 대국이 끝나지 않아요. 다른 수를 찾아봐요!', lines: ['같은 수를 자꾸 되풀이하면 대국이 끝나지 않아요. 그래서 장기 대회에서도 막아요.', '이번에는 다른 수를 찾아봐요!'], expr: 'think', actions: [{ id: 'ok', label: '다른 수 찾기', primary: true }] });
+        G.sel = -1; G.legal = []; render(); return;
+      }
       if (G.legal.includes(m)) {
         if (lvSet().has(2)) {
           const w = Coach.preMoveWarn(pos, m);
@@ -4955,20 +5056,32 @@ function growTitle() {
     const pos = G.pos;
     const rec = { m, side: pos.side, text: J.moveText(pos, m), from: m === PASS ? -1 : J.from(m), to: m === PASS ? -1 : J.to(m), cap: m === PASS ? 0 : pos.b[J.to(m)] };
     pos.make(m);
-    rec.bik = pos.bikjang();
+    rec.bik = pos.bikjang(); rec.key = posKey(pos);
     G.hist.push(rec);
     return rec;
   }
 
+  // 빅장: 따로 고르지 않았으면 초급(3단계)부터 비김으로 써요
+  const bikMode = () => S.bikjang === 'auto' ? (S.mode === 'ai' && G.lv >= 2 ? 'draw' : 'off') : S.bikjang;
+  // 같은 자리가 세 번째 나오는 수 (둘 수 있는 다른 수가 없으면 막지 않음)
+  const posKey = x => x.side + ':' + x.b.join('');
+  const repeats = m => { const x = G.pos.clone(); x.make(m); const k = posKey(x); return G.hist.filter(y => y.key === k).length >= 2; };
+  const repBlocked = m => repeats(m) && G.pos.legalMoves().some(x => !repeats(x));
+  const fair = (side, opts = {}) => { // 컴퓨터와 힌트가 되풀이와 손해 보는 빅장을 피하게
+    const pos = G.pos, dodge = bikMode() !== 'off' && pos.bikjang() && pos.score(side) > pos.score(-side), rep = G.hist.length > 6;
+    if (!dodge && !rep) return opts;
+    const ok = m => { if (rep && repeats(m)) return false; if (!dodge) return true; const x = pos.clone(); x.make(m); return !x.bikjang(); };
+    return { ...opts, filter: ok, ...(dodge ? { blunder: 0 } : {}) };
+  };
   function checkEnd() {
     const pos = G.pos;
-    if (S.bikjang !== 'off' && G.hist.length) {
+    if (bikMode() !== 'off' && G.hist.length) {
       const last = G.hist[G.hist.length - 1], prev = G.hist[G.hist.length - 2];
       if (last.bik && prev && prev.bik && last.m !== PASS) {
-        G.over = S.bikjang === 'draw' ? { draw: true, reason: '빅장' } : scoreResult('빅장 후 점수');
+        G.over = bikMode() === 'draw' ? { draw: true, reason: '빅장' } : scoreResult('빅장 후 점수');
         return true;
       }
-      if (last.bik && !(prev && prev.bik)) toast(`빅장! 다음 차례에 궁을 비키지 않으면 ${S.bikjang === 'draw' ? '비겨요' : '점수로 승부가 나요'}.`, 3200);
+      if (last.bik && !(prev && prev.bik)) toast(`빅장! 다음 차례에 궁을 비키지 않으면 ${bikMode() === 'draw' ? '비겨요' : '점수로 승부가 나요'}.`, 3200);
     }
     if (pos.legalMoves().length) {
       if (movesLeft() === 0 && G.hist.length >= 2 * S.gameLen) { G.over = scoreResult(`${S.gameLen}수 점수`); return true; }
@@ -5190,11 +5303,7 @@ function growTitle() {
     await later(60);
     if (gid !== G.gid) return;
     const pos = G.pos, aiSide = pos.side;
-    const opts = { ...J.AI_LEVELS[G.lv] };
-    if (S.bikjang !== 'off' && pos.bikjang() && pos.score(aiSide) > pos.score(-aiSide)) {
-      opts.filter = m => { const q = pos.clone(); q.make(m); return !q.bikjang(); };
-      opts.blunder = 0;
-    }
+    const opts = fair(aiSide, { ...J.AI_LEVELS[G.lv] });
     const t0 = performance.now();
     const res = engAI.search(pos, opts);
     const spent = performance.now() - t0;
@@ -5222,6 +5331,15 @@ function growTitle() {
 
   async function turnStart() {
     if (G.over) return;
+    if (S.bikjang === 'auto' && bikMode() !== 'off' && !S.bikSeen && cur().made && curTab === 'play' && !Sheet.open && isHuman(G.pos.side)) {
+      const gid = G.gid; G.busy = true;
+      const r0 = await Sheet.show({ kicker: '새 규칙', seal: '對', color: '#5d5040', title: '이제 빅장을 써요', easy: '초급부터는 빅장이 있어요. 두 궁이 마주 보면, 다음 차례에 꼭 피해야 해요. 안 피하면 비겨요.',
+        lines: ['초급부터는 빅장이 있어요. 두 궁이 사이에 아무것도 없이 마주 보면 빅장이에요.', '다음 차례에 피하지 않으면 비겨요.'], actions: [{ id: 'ok', label: '알겠어요', primary: true }, { id: 'learn', label: '빅장 배우기' }] });
+      if (r0 === 'ok' || r0 === 'learn') { S.bikSeen = true; saveSettings(); } // 다른 창에 밀려 닫혔으면 다음에 다시 알려요
+      if (gid !== G.gid) return;
+      G.busy = false;
+      if (r0 === 'learn') { openTab('learn'); Learn.rule('bik'); render(); return; }
+    }
     const lv = lvSet();
     if (!lv.size || !isHuman(G.pos.side)) { render(); return; }
     const gid = G.gid;
@@ -5277,7 +5395,7 @@ function growTitle() {
     G.busy = true; $('#strip-text').textContent = 'AI가 좋은 수를 찾는 중…';
     await later(40);
     if (gid !== G.gid) return;
-    const res = engCoach.search(G.pos, { depth: 5, time: 900 });
+    const res = engCoach.search(G.pos, fair(G.pos.side, { depth: 5, time: 900 }));
     if (!res) { G.busy = false; render(); return; }
     const why = Coach.reason(G.pos, res.move);
     if (G.track) G.track.hints++;
@@ -5347,7 +5465,7 @@ function growTitle() {
     for (const f of Forms.LIST) f.variants.forEach((v, vi) => gs.append(h('option', { value: `${f.id}:${vi}`, selected: S.goal === `${f.id}:${vi}` }, `${f.name} (${v.label})`)));
     gs.onchange = () => { S.goal = gs.value; const g = parseGoal(S.goal); if (g) S.myCharim = g.v.charim; saveSettings(); refresh(); toast(g ? `내 차림을 ${Coach.j(g.v.charim, '으로')} 맞췄어요. ‘시작하기’를 누르면 시작해요.` : '포진 연습을 껐어요.', 3000); render(); };
     const bk = $('#set-bik'); clear(bk);
-    for (const [v, l] of [['off', '쓰지 않음'], ['draw', '빅장이면 무승부'], ['score', '빅장이면 점수로 승부']]) bk.append(h('option', { value: v, selected: S.bikjang === v }, l));
+    for (const [v, l] of [['auto', '초급부터 쓰기 (비김)'], ['off', '쓰지 않음'], ['draw', '빅장이면 무승부'], ['score', '빅장이면 점수로 승부']]) bk.append(h('option', { value: v, selected: S.bikjang === v }, l));
     bk.onchange = () => { S.bikjang = bk.value; saveSettings(); };
     seg($('#set-freq'), [[0, '중요한 것만'], [1, '자주'], [2, '모두']], S.freq, v => { S.freq = v; saveSettings(); refresh(); toast(['꼭 필요한 훈수만 카드로 보여 줘요.', '중요한 훈수와 초반 원칙을 카드로 보여 줘요.', '칭찬과 작은 훈수까지 모두 카드로 보여 줘요.'][v], 2600); });
     seg($('#set-glyph'), [['pic', '그림'], ['hanja', '한자'], ['hangul', '한글']], S.glyph, v => { S.glyph = v; saveSettings(); refresh(); render(); Learn.refresh(); Pieces.refresh(); Mini.refresh(); });
@@ -5787,7 +5905,7 @@ function growTitle() {
       }
       draw();
     }
-    return { init, refresh };
+    return { init, refresh, rule: openRule };
   })();
 
   /* =========================================================
@@ -5911,34 +6029,37 @@ function growTitle() {
       if (name) sec = name;
       if (!inited) {
         inited = true;
-        view = new BoardView($('#mini-board'), { onTap, label: '미니 장기판', loose: () => true, canDrag, onDragStart: s => { if (st.page === 'pw') { st.pwSel = s; draw(); } else if (st.page === 'tc') { st.tsel = s; draw(); } else if (st.page === 'pz') { st.psel = s; draw(); } }, onDrop: (f, t) => { if (t >= 0 && t !== f) onTap(t); else draw(); } });
+        view = new BoardView($('#mini-board'), { onTap, label: '미니 장기판', loose: () => true, canDrag, onDragStart: s => { if (st.page === 'pw') { st.pwSel = s; draw(); } else if (st.page === 'tc') { st.tsel = s; draw(); } else if (st.page === 'pz') { st.psel = s; draw(); } else { st.dsel = s; draw(); } }, onDrop: (f, t) => { if (t >= 0 && t !== f) onTap(t); else draw(); } });
         $('#mini-back').onclick = async () => {
-          const mid = st.page === 'pw' && !st.pwOver && st.pw && st.pw.ply > 0;
-          if (mid && (await Sheet.show({ title: '그만할까?', lines: ['두던 졸 대결은 저장되지 않아요.'], actions: [{ id: 'yes', label: '그만하기', primary: true, danger: true }, { id: 'no', label: '계속 두기' }] })) !== 'yes') return;
+          const mid = st.page === 'pw' && !st.pwOver && st.pw && st.pw.ply > 0 || (st.page === 'du' || st.page === 'fi') && !st.dover && st.dply > 0;
+          if (mid && (await Sheet.show({ title: '그만할까?', lines: ['두던 판은 저장되지 않아요.'], actions: [{ id: 'yes', label: '그만하기', primary: true, danger: true }, { id: 'no', label: '계속 두기' }] })) !== 'yes') return;
           showMenu();
         };
         showMenu();
-      } else if (moved) showMenu();
+      } else if (moved) { st.chap = null; showMenu(); }
       else if (st.page === 'menu') paintMenu();
     }
     function refresh() { if (!inited) return; if (st.page === 'menu') paintMenu(); else draw(); }
-    function showMenu() { st.page = 'menu'; st.pwBusy = false; paintMenu(); }
+    function showMenu() { st.page = 'menu'; st.pwBusy = st.dbusy = false; paintMenu(); }
     function paintMenu() {
       $('#mini-menu').hidden = false; $('#mini-view').hidden = true;
       const host = $('#mini-menu'), c = cur(); clear(host);
       $('#mini-back').textContent = sec === 'mini' ? '미니 장기' : '퍼즐 고르기';
       if (sec === 'puzzle') return paintPuzzleMenu(host, c);
       if (sec === 'tactic') return paintTacticMenu(host, c);
-      const lvSeg = h('div', { class: 'seg', role: 'group', 'aria-label': '졸 대결 어려움' });
-      for (const [v, l] of [[0, '쉬움'], [1, '보통']]) lvSeg.append(h('button', { type: 'button', class: 'seg-b', 'aria-pressed': String(S.pawnLv === v), onclick: () => { S.pawnLv = v; saveSettings(); paintMenu(); } }, l));
-      host.append(h('section', { class: 'card pw-card' },
-        h('div', { class: 'pw-art board-wrap', 'aria-hidden': 'true' }),
-        h('div', { class: 'pw-txt' }, h('h3', null, '졸 대결'), h('p', null, '졸 다섯 개로 겨뤄요. 상대 궁성에 먼저 들어가거나, 상대 병을 모두 잡으면 이겨요.'),
-          h('p', { class: 'muted' }, c.pawn.w + c.pawn.l ? `${c.pawn.w}번 이기고 ${c.pawn.l}번 졌어요` : '아직 안 해 봤어요'),
-          h('div', { class: 'pw-go' }, lvSeg, h('button', { type: 'button', class: 'btn btn-ink', id: 'pw-start', onclick: openPawn }, '졸 대결 시작')))));
-      const pre = new BoardView($('.pw-art', host), { label: '졸 대결 미리보기' });
-      pre.svg.removeAttribute('tabindex');
-      pre.render(Kid.pawnStart(), { glyph: S.glyph, marks: HAN_PAL.map(sq => ({ sq, kind: 'goal' })), dests: [], arrows: [] });
+      const seg = (label, list, now, set) => { const g = h('div', { class: 'seg', role: 'group', 'aria-label': label + ' 어려움' }); for (const [v, l] of list) g.append(h('button', { type: 'button', class: 'seg-b', 'aria-pressed': String(now === v), onclick: () => { set(v); saveSettings(); paintMenu(); } }, l)); return g; };
+      const rec = (w, l) => w + l ? `${w}번 이기고 ${l}번 졌어요` : '아직 안 해 봤어요', EZ = [[0, '쉬움'], [1, '보통']];
+      const fs = c.mini['tcf' + S.finLv] || 0, wrap = h('div', { class: 'mm' }), arts = [];
+      const add = (name, text, note, pos, marks, g, go, id) => {
+        const art = h('div', { class: 'mm-bd board-wrap', 'aria-hidden': 'true' }); arts.push([art, pos, marks]);
+        wrap.append(h('section', { class: 'card' }, art, h('div', { class: 'mm-tx' }, h('h3', null, name), h('p', null, text), h('p', { class: 'muted' }, note), h('div', { class: 'mm-go' }, g, h('button', { type: 'button', class: 'btn btn-ink', id, 'aria-label': name + ' 시작', onclick: go }, '시작')))));
+      };
+      add('졸 대결', '상대 궁성에 먼저 들어가면 이겨요.', rec(c.pawn.w, c.pawn.l), Kid.pawnStart(), HAN_PAL.map(sq => ({ sq, kind: 'goal' })), seg('졸 대결', EZ, S.pawnLv, v => { S.pawnLv = v; }), openPawn, 'pw-start');
+      add('마 대결', '마와 졸로 상대 기물 셋을 먼저 잡아요.', rec(...c.duel.h), Duel.start('h'), [], seg('마 대결', EZ, S.hLv, v => { S.hLv = v; }), () => openDuel('h'), 'dh-start');
+      add('포 대결', '졸을 다리로 놓고 셋을 먼저 잡아요.', rec(...c.duel.c), Duel.start('c'), [], seg('포 대결', EZ, S.cLv, v => { S.cLv = v; }), () => openDuel('c'), 'dc-start');
+      add('외통 마무리', '혼자 남은 상대 궁을 외통으로 끝내요.', fs ? `${S.finLv}단계 최고 ${'★'.repeat(fs)}${'☆'.repeat(3 - fs)}` : `${S.finLv}단계는 아직 안 해 봤어요`, Tactics.posOf({ pcs: [[0, 4, -K], [8, 3, K], ...({ 1: [[9, 0, R], [9, 8, R]], 2: [[9, 0, R], [9, 8, R], [0, 5, -A]], 3: [[9, 0, R], [4, 3, P], [4, 4, P]] })[S.finLv]] }), [], seg('외통 마무리', [[1, '1'], [2, '2'], [3, '3']], S.finLv, v => { S.finLv = v; }), openFin, 'fi-start');
+      host.append(wrap);
+      for (const [art, pos, marks] of arts) { const v = new BoardView(art, { label: '미리보기' }); v.svg.removeAttribute('tabindex'); v.render(pos, { glyph: S.glyph, marks, dests: [], arrows: [] }); }
     }
     function paintPuzzleMenu(host, c) {
       const pzCard = h('section', { class: 'card pz-card' }, h('h3', null, '기물 퍼즐'), h('p', { class: 'card-sub' }, '기물 하나를 움직여서 별을 모으거나 상대 기물을 잡아요. 적은 수로 끝내면 별 세 개!'));
@@ -5958,20 +6079,24 @@ function growTitle() {
       pzCard.append(h('p', { class: 'muted pz-total' }, `모은 별 ${total} / ${Kid.PUZZLES.length * 3}`));
       host.append(pzCard);
     }
-    // 전술 퍼즐 (모든 장이 처음부터 열려 있음)
+    // 전술 퍼즐: 묶음을 고르고 → 번호를 골라요 (모두 처음부터 열려 있음)
     function paintTacticMenu(host, c) {
-      const tcStars = Tactics.LIST.reduce((a, z) => a + (c.mini[z.id] || 0), 0);
-      const tcCard = h('section', { class: 'card pz-card tc-card' }, h('h3', null, '전술 퍼즐'), h('p', { class: 'card-sub' }, `진짜 장기판에서 이기는 수를 찾아요. 모은 별 ${tcStars} / ${Tactics.LIST.length * 3}`));
-      Tactics.CHAPTERS.forEach((ch, ci) => {
-        const list = Tactics.LIST.filter(z => z.kind === ch.kind), btns = h('div', { class: 'pz-btns' });
-        list.forEach((pz, i) => {
-          const stars = c.mini[pz.id] || 0;
-          btns.append(h('button', { type: 'button', class: 'pz-btn' + (stars ? ' done' : ''), 'data-tc': pz.id, 'aria-label': `${ch.name} ${i + 1}번. ${stars ? `별 ${stars}개` : '아직 안 했어요'}`, onclick: () => openTactic(pz) },
-            h('span', { class: 'pz-n' }, String(i + 1)), h('span', { class: 'pz-st', 'aria-hidden': 'true' }, '★'.repeat(stars) + '☆'.repeat(3 - stars))));
-        });
-        tcCard.append(h('div', { class: 'pz-row' }, h('div', { class: 'pz-g' }, h('span', { class: 'tc-no' }, String(ci + 1)), h('b', null, ch.name), h('small', null, ch.sub)), btns));
+      const got = kind => Tactics.LIST.filter(z => z.kind === kind).reduce((a, z) => a + (c.mini[z.id] || 0), 0), size = kind => Tactics.LIST.filter(z => z.kind === kind).length;
+      const ch = Tactics.CHAPTERS.find(x => x.kind === st.chap);
+      if (!ch) {
+        host.append(h('div', { class: 'tm-h' }, h('h3', null, '전술 퍼즐'), h('span', null, `진짜 장기판에서 이기는 수를 찾아요. 모은 별 ${Tactics.LIST.reduce((a, z) => a + (c.mini[z.id] || 0), 0)} / ${Tactics.LIST.length * 3}`)),
+          h('div', { class: 'tm' }, ...Tactics.CHAPTERS.map((x, i) => h('button', { type: 'button', 'data-ch': x.kind, class: got(x.kind) === size(x.kind) * 3 ? 'done' : '', onclick: () => { st.chap = x.kind; paintMenu(); window.scrollTo(0, 0); } },
+            h('i', { 'aria-hidden': 'true' }, String(i + 1)), h('b', null, x.name), h('em', null, `★ ${got(x.kind)} / ${size(x.kind) * 3}`), h('small', null, x.sub)))));
+        return;
+      }
+      const list = Tactics.LIST.filter(z => z.kind === ch.kind), btns = h('div', { class: 'pz-btns' });
+      list.forEach((pz, i) => {
+        const stars = c.mini[pz.id] || 0;
+        btns.append(h('button', { type: 'button', class: 'pz-btn' + (stars ? ' done' : ''), 'data-tc': pz.id, 'aria-label': `${ch.name} ${i + 1}번. ${stars ? `별 ${stars}개` : '아직 안 했어요'}`, onclick: () => openTactic(pz) },
+          h('span', { class: 'pz-n' }, String(i + 1)), h('span', { class: 'pz-st', 'aria-hidden': 'true' }, '★'.repeat(stars) + '☆'.repeat(3 - stars))));
       });
-      host.append(tcCard);
+      host.append(h('button', { type: 'button', class: 'nzb back-mini', id: 'tc-back', onclick: () => { st.chap = null; paintMenu(); } }, '전술 퍼즐'),
+        h('section', { class: 'card tc-list' }, h('h3', null, ch.name), h('p', null, ch.say), btns));
     }
     function showView() { $('#mini-menu').hidden = true; $('#mini-view').hidden = false; window.scrollTo(0, 0); }
 
@@ -6058,14 +6183,14 @@ function growTitle() {
 
     /* 전술 퍼즐 */
     function openTactic(pz) {
-      Object.assign(st, { page: 'tc', tc: pz, tpos: Tactics.posOf(pz), tsel: -1, tphase: 1, twrong: 0, thint: 0, tsolved: false, tshow: null, msg: null, overlay: null });
+      Object.assign(st, { page: 'tc', tc: pz, tpos: Tactics.posOf(pz), tsel: -1, tleft: +(/^mate(\d)/.exec(pz.kind) || [0, 1])[1], twrong: 0, thint: 0, tsolved: false, tshow: null, msg: null, overlay: null });
       showView(); paintTactic();
       Voice.say(chOf(pz).say);
     }
     const chOf = pz => Tactics.CHAPTERS.find(c => c.kind === pz.kind);
     function paintTactic() {
       const pz = st.tc, ch = chOf(pz), list = Tactics.LIST.filter(z => z.kind === pz.kind), best = cur().mini[pz.id] || 0;
-      const say = pz.kind === 'mate2' && st.tphase === 2 ? '상대가 장군을 피했어요. 이제 한 수 만에 외통을 만들어요!' : ch.say;
+      const say = /^mate[23]/.test(pz.kind) && st.tleft < +pz.kind[4] ? `상대가 장군을 피했어요. 이제 ${st.tleft === 1 ? '한 수' : '두 수'} 만에 외통을 만들어요!` : ch.say;
       const info = $('#mini-info'); clear(info);
       info.append(h('p', { class: 'step-no' }, `${ch.name} · ${list.indexOf(pz) + 1}번${best ? ' · 최고 ' + '★'.repeat(best) : ''}`), h('h3', null, Tactics.titleOf(pz)),
         h('div', { class: 'say-row' }, h('p', { class: 'kid-big' }, say), sayBtn(say)),
@@ -6074,11 +6199,11 @@ function growTitle() {
       const ctrl = $('#mini-ctrl'); clear(ctrl);
       if (!st.tsolved) ctrl.append(h('button', { type: 'button', class: 'btn btn-line', onclick: tacticHint }, '힌트'));
       ctrl.append(h('button', { type: 'button', class: 'btn btn-line', onclick: () => openTactic(pz) }, '처음부터'));
-      const nx = Tactics.LIST[Tactics.LIST.indexOf(pz) + 1];
+      const nx = Tactics.ORDERED[Tactics.ORDERED.indexOf(pz) + 1];
       ctrl.append(st.tsolved ? h('button', { type: 'button', class: 'btn btn-ink', onclick: () => (nx ? openTactic(nx) : showMenu()) }, nx ? '다음 문제' : '목록으로') : h('button', { type: 'button', class: 'btn btn-line', onclick: showMenu }, '목록으로'));
       draw();
     }
-    const tKind = () => (st.tc.kind === 'mate2' && st.tphase === 2 ? 'mate1' : st.tc.kind);
+    const tKind = () => (/^mate/.test(st.tc.kind) ? 'mate' + st.tleft : st.tc.kind);
     function tacticHint() {
       const sol = Tactics.solutions(tKind(), st.tpos)[0]; if (sol == null) return;
       st.tshow = null; st.thint++;
@@ -6099,22 +6224,26 @@ function growTitle() {
         Sound.play('no'); Voice.say(x.easy); paintTactic(); return;
       }
       const kind = tKind();
-      if (!Tactics.JUDGE[kind](pos, m)) {
+      const mateNow = /^mate/.test(kind) && Tactics.isMate(Tactics.after(pos, m)); // 더 빨리 끝내도 정답
+      if (!mateNow && !Tactics.JUDGE[kind](pos, m)) {
         const why = Tactics.whyWrong(kind, pos, m);
         st.twrong++; st.tsel = -1;
         st.tshow = Tactics.after(pos, m); st.anim = { from: J.from(m), to: sq };
         st.msg = { kind: 'warn', text: why.text + ' 다시 해 봐요.' }; st.overlay = { arrows: why.arrows, marks: [] };
         Sound.play('no'); Voice.say(why.text); paintTactic(); return;
       }
+      const tied = kind === 'pin' ? Tactics.pinnedBy(pos, m) : -1;
       st.tpos = Tactics.after(pos, m); st.anim = { from: J.from(m), to: sq }; st.tsel = -1; st.overlay = null;
-      if (st.tc.kind === 'mate2' && st.tphase === 1) {
+      if (tied >= 0) { st.overlay = { arrows: [{ from: tied, to: st.tpos.kingSq(-1), kind: 'threat' }], marks: [{ sq: tied, kind: 'danger' }] }; st.msg = { kind: 'good', text: `${Coach.j(J.pname(st.tpos.b[tied]), '이')} 비키면 궁이 잡혀요. 그래서 꼼짝 못 해요!` }; }
+      if (!mateNow && /^mate/.test(kind) && st.tleft > 1) {
         Sound.play('check'); st.msg = { kind: 'good', text: '장군! 상대가 어떻게 할까요?' }; st.tbusy = true; paintTactic();
         const gid = st.tc;
         setTimeout(() => {
           if (st.page !== 'tc' || st.tc !== gid) return;
-          const r = Tactics.bestReply(st.tpos);
-          st.anim = { from: J.from(r), to: J.to(r) }; st.tpos = Tactics.after(st.tpos, r); st.tphase = 2; st.tbusy = false; st.msg = null;
-          Voice.say('상대가 장군을 피했어요. 이제 외통!'); paintTactic();
+          const r = Tactics.bestReply(st.tpos, --st.tleft);
+          if (st.tleft === 2 && Coach.mateInOne(Tactics.after(st.tpos, r)).length) st.tleft = 1;
+          st.anim = { from: J.from(r), to: J.to(r) }; st.tpos = Tactics.after(st.tpos, r); st.tbusy = false; st.msg = null;
+          Voice.say(st.tleft === 1 ? '상대가 장군을 피했어요. 이제 외통!' : '상대가 장군을 피했어요. 한 번 더 장군!'); paintTactic();
         }, 700);
         return;
       }
@@ -6123,17 +6252,17 @@ function growTitle() {
     async function tacticSolved() {
       const pz = st.tc, c = cur(), stars = Tactics.starsFor(st.twrong, st.thint > 0);
       st.tsolved = true;
-      const kindText = { mate1: '외통!', mate2: '외통!', free: '공짜로 잡았어요!', fork: '양걸이!', defend: '지켰어요!' }[pz.kind];
+      const kindText = { mate1: '외통!', mate2: '외통!', mate3: '외통!', pin: '꽁꽁 묶었어요!', free: '공짜로 잡았어요!', fork: '양걸이!', defend: '지켰어요!' }[pz.kind];
       Sound.play(pz.kind.startsWith('mate') ? 'check' : 'cap');
       const better = stars > (c.mini[pz.id] || 0);
       if (better) c.mini[pz.id] = stars;
       saveChars(); paintTactic();
       kidEvent('tactic', { kind: pz.kind, stars });
       if (better) giveStars(1, '전술 퍼즐을 풀었어요!');
-      const nx = Tactics.LIST[Tactics.LIST.indexOf(pz) + 1];
+      const nx = Tactics.ORDERED[Tactics.ORDERED.indexOf(pz) + 1];
       const r = await Sheet.show({ kicker: '전술 퍼즐', seal: '妙', color: '#d4a017', expr: 'happy', sfx: 'win', title: `${kindText} ${'★'.repeat(stars)}`,
         easy: stars === 3 ? '한 번에 찾았어요! 별 세 개!' : `해냈어요! 별 ${stars}개예요.`,
-        lines: [stars === 3 ? '한 번에 이기는 수를 찾았어요.' : st.thint ? '힌트를 보면 별은 두 개까지예요.' : `${st.twrong}번 틀리고 찾았어요. 한 번에 찾으면 별 세 개예요.`],
+        lines: [...(pz.kind === 'pin' ? ['묶인 기물은 움직일 수 없으니, 다음에는 졸로 노려 봐요.'] : []), stars === 3 ? (pz.kind === 'pin' ? '한 번에 찾았어요.' : '한 번에 이기는 수를 찾았어요.') : st.thint ? '힌트를 보면 별은 두 개까지예요.' : `${st.twrong}번 틀리고 찾았어요. 한 번에 찾으면 별 세 개예요.`],
         actions: [nx ? { id: 'next', label: '다음 문제', primary: true } : { id: 'menu', label: '목록으로', primary: true }, { id: 'again', label: '다시 하기' }] });
       if (r === 'next') openTactic(nx); else if (r === 'again') openTactic(pz); else if (r === 'menu') showMenu();
       learnBadges();
@@ -6218,14 +6347,114 @@ function growTitle() {
       return true;
     }
 
+    /* 마·포 대결(먼저 셋 잡기)과 외통 마무리 */
+    const DN = { h: '마 대결', c: '포 대결' }, DT = { h: H, c: C };
+    const DR = { h: '마와 졸을 움직여요. 상대 기물 셋을 먼저 잡으면 이겨요.', c: '포는 졸을 다리로 뛰어넘어요. 상대 기물 셋을 먼저 잡으면 이겨요.' };
+    const dMoves = () => st.page === 'fi' ? st.dp.legalMoves() : Duel.moves(st.dp);
+    const dLv = () => st.dk === 'h' ? S.hLv : S.cLv;
+    function dOpen(o) { Object.assign(st, { dsel: -1, dbusy: false, dover: null, dply: 0, dlast: null, dhint: false, overlay: null, msg: null, warned: new Set() }, o); showView(); paintDuel(); }
+    function openDuel(k) { dOpen({ page: 'du', dk: k, dp: Duel.start(k) }); Voice.say(`${DN[k]}! ${DR[k]}`); }
+    function openFin() { dOpen({ page: 'fi', dk: S.finLv, dp: Duel.finStart(S.finLv) }); Voice.say(Duel.FIN[st.dk].say); }
+    const finLeft = () => Duel.FIN[st.dk].max - Math.ceil(st.dply / 2);
+    function paintDuel() {
+      const info = $('#mini-info'), ctrl = $('#mini-ctrl'), fin = st.page === 'fi'; clear(info); clear(ctrl);
+      const [a, b] = Duel.lost(st.dp), dots = n => '●'.repeat(Math.min(3, n)) + '○'.repeat(Math.max(0, 3 - n)), say = fin ? Duel.FIN[st.dk].say : DR[st.dk];
+      info.append(h('p', { class: 'step-no' }, fin ? `외통 마무리 · ${st.dk}단계` : `${DN[st.dk]} · ${dLv() ? '보통' : '쉬움'}`),
+        h('h3', null, st.dover ? '끝났어요' : st.dbusy ? '상대가 생각하고 있어요…' : fin ? `남은 수 ${finLeft()}` : '내 차례예요'),
+        h('div', { class: 'say-row' }, h('p', { class: 'kid-big' }, say), sayBtn(say)),
+        h('p', { class: 'pz-count' }, fin ? `${Duel.FIN[st.dk].par}수 안에 끝내면 별 세 개` : `내가 잡은 기물 ${dots(b)} · 상대가 잡은 기물 ${dots(a)}`));
+      if (st.msg) info.append(h('p', { class: 'msg ' + st.msg.kind }, st.msg.text));
+      if (fin && !st.dover) ctrl.append(h('button', { type: 'button', class: 'btn btn-line', onclick: finHint }, '힌트'));
+      ctrl.append(h('button', { type: 'button', class: 'btn btn-line', onclick: () => (fin ? openFin() : openDuel(st.dk)) }, fin ? '다른 판' : '처음부터'), h('button', { type: 'button', class: 'btn btn-line', onclick: showMenu }, '목록으로'));
+      draw();
+    }
+    function finHint() {
+      if (st.dbusy || st.dover) return;
+      const x = engCoach.search(st.dp, { depth: 7, time: 700 }); if (!x) return;
+      st.dhint = true; st.dsel = J.from(x.move); st.overlay = { arrows: [{ from: J.from(x.move), to: J.to(x.move), kind: 'suggest' }], marks: [] };
+      st.msg = { kind: 'info', text: '초록 화살표처럼 둬 봐요.' }; Voice.say(st.msg.text); paintDuel();
+    }
+    function tapDuel(sq) {
+      if (st.dbusy || st.dover || Sheet.open) return;
+      const b = st.dp.b;
+      if (st.dsel >= 0) {
+        const m = J.mv(st.dsel, sq);
+        if (dMoves().includes(m)) { duelHuman(m); return; }
+        if (b[sq] > 0) { st.dsel = sq === st.dsel ? -1 : sq; Sound.play('tap'); draw(); return; }
+        const text = `그곳으로는 못 가요. ${Coach.RULES_EASY[b[st.dsel]]}`;
+        st.msg = { kind: 'warn', text }; Sound.play('no'); Voice.say(text); paintDuel(); return;
+      }
+      if (b[sq] > 0) { st.dsel = sq; Sound.play('tap'); draw(); }
+      else if (b[sq] < 0) { st.msg = { kind: 'info', text: '빨간 기물은 상대 기물이에요. 초록 기물을 눌러요.' }; paintDuel(); }
+    }
+    const dPlay = m => { const cap = st.dp.b[J.to(m)]; st.anim = { from: J.from(m), to: J.to(m) }; st.dlast = st.anim; st.dp = Duel.after(st.dp, m); st.dply++; return cap; };
+    async function duelHuman(m) {
+      const fin = st.page === 'fi', d = fin ? null : Duel.danger(st.dp, m);
+      if (d != null && !st.warned.has(m)) {
+        st.warned.add(m);
+        st.overlay = { arrows: [{ from: J.from(m), to: J.to(m), kind: 'played' }, { from: J.from(d), to: J.to(d), kind: 'threat' }], marks: [] }; draw();
+        const p0 = st.dp;
+        const r = await Sheet.show({ side: true, kicker: DN[st.dk], seal: '危', title: '이렇게 두면 셋째를 잡혀요', easy: '이렇게 두면 상대가 셋째를 잡아요. 다른 수를 찾아볼까요?', expr: 'worry', sfx: 'warn',
+          lines: ['빨간 화살표처럼 상대가 두면 바로 져요.'], actions: [{ id: 'cancel', label: '다른 수 찾기', primary: true }, { id: 'go', label: '그래도 둘래요' }] });
+        if (st.dp !== p0) return;
+        st.overlay = null;
+        if (r !== 'go') { st.dsel = -1; kidEvent('listen'); draw(); return; }
+      }
+      const cap = dPlay(m), pg = st.page;
+      st.dsel = -1; st.msg = null; st.overlay = null;
+      const chk = fin && st.dp.inCheck(HAN);
+      Sound.play(chk ? 'check' : cap ? 'cap' : 'move');
+      if (duelEnd()) return;
+      st.dbusy = true; paintDuel();
+      const p1 = st.dp; await later(600);
+      if (st.page !== pg || st.dp !== p1) return;
+      const am = fin ? (st.dp.legalMoves().length ? engAI.search(st.dp, { depth: 5, time: 350 }).move : PASS) : Duel.ai(st.dp, dLv());
+      st.dbusy = false;
+      if (am === PASS) { st.dp = Duel.after(st.dp, PASS); st.dply++; st.msg = { kind: 'info', text: '상대는 둘 곳이 없어 한 수 쉬었어요. 장군은 아니었어요.' }; }
+      else Sound.play(dPlay(am) ? 'oops' : 'move');
+      if (duelEnd()) return;
+      const t = fin || dLv() ? null : Duel.threat(st.dp);
+      if (t != null) { st.msg = { kind: 'warn', text: `상대가 ${Coach.j(pname(st.dp.b[J.to(t)]), '을')} 노려요!` }; st.overlay = { arrows: [{ from: J.from(t), to: J.to(t), kind: 'threat' }], marks: [] }; }
+      if (st.msg) Voice.say(st.msg.text);
+      paintDuel();
+    }
+    function duelEnd() {
+      const c = cur(), fin = st.page === 'fi';
+      let won, tie = false, why, head, record, better = false, stars = 0;
+      if (fin) {
+        const p = st.dp, mate = p.side === HAN && p.inCheck(HAN) && !p.legalMoves().length;
+        const few = ![...p.b].includes(R);
+        if (!mate && !few && !(p.side === CHO && finLeft() <= 0)) return false;
+        won = mate;
+        if (won) { stars = Duel.finStars(st.dk, Math.ceil(st.dply / 2), st.dhint); better = stars > (c.mini['tcf' + st.dk] || 0); if (better) c.mini['tcf' + st.dk] = stars; }
+        head = won ? `외통! ${'★'.repeat(stars)}` : '아쉬워요'; why = won ? `${Math.ceil(st.dply / 2)}수 만에 끝냈어요.` : few ? '차를 잃어서 외통을 만들기 어려워요.' : '정해진 수를 다 썼어요.';
+        record = won && stars < 3 ? (st.dhint ? '힌트를 보면 별은 두 개까지예요.' : `${Duel.FIN[st.dk].par}수 안에 끝내면 별 세 개예요.`) : won ? '적은 수로 멋지게 끝냈어요.' : '궁이 갈 수 있는 줄을 하나씩 막아 봐요.';
+      } else {
+        const x = Duel.result(st.dp, st.dply); if (!x) return false;
+        won = x.winner === CHO; tie = !x.winner;
+        const d = c.duel[st.dk]; if (won) d[0]++; else if (!tie) d[1]++;
+        head = won ? '이겼어요!' : tie ? '비겼어요' : '졌어요'; why = x.why === 'three' ? (won ? '상대 기물 셋을 먼저 잡았어요!' : '상대가 셋을 먼저 잡았어요.') : '더 둘 수 없어서, 많이 잡은 쪽이 이겨요.';
+        record = `${DN[st.dk]} 기록: ${d[0]}번 이기고 ${d[1]}번 졌어요.`;
+      }
+      st.dover = true; st.dbusy = false; paintDuel(); saveChars();
+      kidEvent('mini', {}); if (fin ? better : won) giveStars(1, fin ? '외통 마무리에 성공했어요!' : `${DN[st.dk]}에서 이겼어요!`);
+      const k = st.dk;
+      Sheet.show({ kicker: fin ? '외통 마무리' : DN[k], seal: won ? '勝' : '和', title: head, easy: fin && won ? `외통! ${why} 별 ${stars}개예요!` : `${won ? '이겼어요!' : tie ? '비겼어요.' : '아쉽다!'} ${why}`, expr: won ? 'happy' : tie ? 'smile' : 'sad', sfx: won ? 'win' : tie ? null : 'lose',
+        lines: [why, record], actions: [{ id: 'again', label: '한 판 더', primary: true }, { id: 'menu', label: '목록으로' }] })
+        .then(r => { if (r === 'again') (fin ? openFin() : openDuel(k)); else if (r === 'menu') showMenu(); learnBadges(); });
+      return true;
+    }
+
     function canDrag(s) {
       if (Sheet.open) return false;
+      if (st.page === 'du') return !st.dbusy && !st.dover && st.dp.b[s] > 0;
+      if (st.page === 'fi') return !st.dbusy && !st.dover && st.dp.b[s] > 0;
       if (st.page === 'pz') return !st.solved && Kid.heroSqs(st.pz, st.hero).includes(s);
       if (st.page === 'pw') return !st.pwBusy && !st.pwOver && st.pw.b[s] === P;
       if (st.page === 'tc') return !st.tsolved && !st.tbusy && !st.tshow && st.tpos.b[s] > 0;
       return false;
     }
-    function onTap(sq) { if (st.page === 'pz') tapPuzzle(sq); else if (st.page === 'pw') tapPawn(sq); else if (st.page === 'tc') tapTactic(sq); }
+    function onTap(sq) { if (st.page === 'pz') tapPuzzle(sq); else if (st.page === 'pw') tapPawn(sq); else if (st.page === 'tc') tapTactic(sq); else if (st.page === 'du' || st.page === 'fi') tapDuel(sq); }
     function draw() {
       if (!view || st.page === 'menu') return;
       let pos, o;
@@ -6238,6 +6467,9 @@ function growTitle() {
         pos = st.tshow || st.tpos;
         const dests = st.tshow || st.tsolved || st.tsel < 0 ? [] : pos.legalFrom(st.tsel).map(J.to);
         o = { selected: st.tshow ? -1 : st.tsel, dests, marks: st.overlay ? st.overlay.marks : [], check: pos.inCheck(pos.side) ? pos.kingSq(pos.side) : -1 };
+      } else if (st.page === 'du' || st.page === 'fi') {
+        pos = st.dp;
+        o = { selected: st.dsel, dests: st.dsel >= 0 ? dMoves().filter(m => J.from(m) === st.dsel).map(J.to) : [], marks: st.overlay ? st.overlay.marks : [], last: st.dlast, check: st.page === 'fi' && pos.inCheck(HAN) ? pos.kingSq(HAN) : -1 };
       } else {
         pos = { b: st.pw.b };
         const ms = st.pwSel >= 0 ? Kid.pawnMoves(st.pw).filter(m => J.from(m) === st.pwSel).map(J.to) : [];
@@ -6277,7 +6509,7 @@ function growTitle() {
       const r = await Sheet.show({ noKid: true, kicker: '사람', color: '#5d5040', seal: '級', title: `${c.name}의 기록을 지울까요?`, lines: ['급수, 대전 기록, 별, 도장, 친구, 배지가 모두 지워져요.', '다른 사람의 기록은 그대로예요. 되돌릴 수 없어요.'], actions: [{ id: 'yes', label: '기록 지우기', primary: true, danger: true }, { id: 'no', label: '취소' }] });
       if (r !== 'yes') return;
       const fresh = Profile.newChar(c.name, c.animal, c.color, c.kid);
-      Object.assign(c, { rank: fresh.rank, stats: fresh.stats, games: [], badges: {}, stickers: {}, mini: {}, pawn: fresh.pawn, days: {}, daily: null, stars: 0, starTotal: 0, stamps: [], wear: 0, gear: '' });
+      Object.assign(c, { rank: fresh.rank, stats: fresh.stats, games: [], badges: {}, stickers: {}, mini: {}, pawn: fresh.pawn, duel: fresh.duel, days: {}, daily: null, stars: 0, starTotal: 0, stamps: [], wear: 0, gear: '' });
       saveChars(); paint(); newGame(); toast('18급부터 다시 시작해요.');
     }
     async function removeChar() {
@@ -6518,6 +6750,7 @@ function growTitle() {
     if (!$('#ward').hidden) { $('#wd-no').click(); return; }
     if (!$('#newgame').hidden) { $('#ng-no').click(); return; }
     if (document.body.classList.contains('full')) { setFull(false); return; }
+    if ($('#tc-back') && $('#tc-back').offsetWidth) { $('#tc-back').click(); return; }
     for (const id of ['#mini-back', '#learn-back']) if ($(id).offsetWidth) { $(id).click(); return; }
     if (curTab !== 'play') openTab('play'); else $('#btn-off').click();
   }
