@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3dvnfzTzwS6c5buwQlb4NFsMj4w9i1q3KC8QE1Nmus4='; style-src 'sha256-bhncSgeIjXVivJsmqKu5WOCE8ErLSXKVvmQH6anbu30='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-v3RkGudjIcT6HUUgOsAs03l3XfrF8yOppo86Ilqpukk='; style-src 'sha256-CHDsOB4jUSkllgWBmr6FVUaSZLt65DW1G46Cwfq1E3A='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -1092,6 +1092,7 @@ html body .nzst{z-index:60!important}
 /* 부모님 기록 화면 끝 */
 :root{--ra:#7A4D20;--rs:#f6ecdd;--rb:#d8c09c}
 .tnote{display:block;font-size:.8em!important;font-weight:600!important;line-height:1.35;opacity:.82;word-break:keep-all}
+/*fx>*/.toast.toast{top:calc(9px + env(safe-area-inset-top))}html body header.top .hd-tag{font-size:max(12px,calc(12*var(--cu,1px)))}header .hd-ori:not(#x#y#z){position:relative!important;overflow:visible!important}header .hd-ori:not(#x#y#z)::before{content:"";position:absolute;inset:-4px -5px}/*<fx*/
 </style>
 </head>
 <body>
@@ -1384,7 +1385,7 @@ const DGL = {"s":" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\
 let drawSplash; // 이름을 읽은 뒤 아래 '시작'에서 불러요
 {
   // 버전 = 이 파일을 만든 한국 시각. tools/update_hashes.py가 넣어요 (손으로 고치지 않아요)
-  const BUILD = '26.12.27.10.17';
+  const BUILD = '26.12.30.16.38';
   const ver = `v${BUILD} · 제작 KKAKVIBE`;
   for (const el of document.querySelectorAll('[data-ver]')) el.textContent = ver;
   // 시작 화면: 1초 뒤 저절로, 누르면 바로 넘어감
