@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R0Eci4uVX8Vp4Vr9QbPRfHJ8wSOpO9bohtx3wmcUc3E='; style-src 'sha256-EG0LuIGlguuqKX+iF+E9GRR4zW3d9lc0D5MVHVJLu0U='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AP+GvCoBSndaTz9W8xSK1CG8AaKxWlBTYC88GaZ0R5g='; style-src 'sha256-e84ZHqoU673urUGqU/500WJ6Vb1ZsunDWEetwP46x0s='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -602,6 +602,10 @@ body.onplay .top { max-width: none; }
 .btabs button.on { background: #F7C948; color: #1D232B; }
 .btabs .off { background: #92263f; color: #fff; border-radius: 999px; }
 @media (max-width: 520px) { .btabs button { font-size: 14px; } .hd-mis .mis-t, .hd-star small { display: none; } .hd-stat { gap: 4px; flex-wrap: nowrap; } .hd-mis, .tl-mini, .hd-star, .hd-stamp, .hd-rank { padding: 0 5px; gap: 3px; font-size: 14px; } .tl-mini span { font-size: 13px; } .hd-ori { min-width: 40px; padding: 0 2px; flex-shrink: 0; } }
+/* 대국 단추 그림: 동그란 바탕 */
+#btn-hint .pb-ic, #btn-undo .pb-ic, #btn-new .pb-ic, #btn-full .pb-ic { box-sizing: border-box; padding: calc(5.5*var(--u)); width: calc(34*var(--u))!important; height: calc(34*var(--u))!important; border-radius: 50%; background: #ead9b4; color: #5a3a1e; }
+#btn-undo .pb-ic { background: #fffdf6; }
+#btn-hint .pb-ic { background: #f6c445; color: #2a231b; }
 /* 크게 보기 */
 body.full .top, body.full .btabs { display: none !important; }
 body.full { padding-bottom: 0; }
@@ -1145,9 +1149,9 @@ html body .nzst{z-index:60!important}
 
     <aside class="panel">
       <div class="controls">
-        <button class="btn btn-soft" id="btn-undo" type="button"><svg class="pb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>무르기</button>
         <button class="btn btn-ink" id="btn-hint" type="button"><svg class="pb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>힌트</button>
-        <button class="btn btn-line" id="btn-new" type="button"><svg class="pb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span class="bl"><b>새 대국</b><b class="sep">·</b><b>설정</b></span></button>
+        <button class="btn btn-soft" id="btn-undo" type="button"><svg class="pb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5 2.8 12 7 16.5"/><g fill="currentColor" stroke="none"><path d="M15.4 11.6c2.6 0 4.9 2.5 4.9 4.7 0 1.6-1.2 2.3-2.5 2.1-.9-.1-1.5-.4-2.4-.4s-1.5.3-2.4.4c-1.3.2-2.5-.5-2.5-2.1 0-2.2 2.3-4.7 4.9-4.700z"/><ellipse cx="10.3" cy="10.4" rx="1.5" ry="2"/><ellipse cx="13.5" cy="7.2" rx="1.6" ry="2.2"/><ellipse cx="17.3" cy="7.2" rx="1.6" ry="2.2"/><ellipse cx="20.5" cy="10.4" rx="1.5" ry="2"/></g></svg>무르기</button>
+        <button class="btn btn-line" id="btn-new" type="button"><svg class="pb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v8M8 12h8"/></svg><span class="bl"><b>새 대국</b><b class="sep">·</b><b>설정</b></span></button>
         <button class="btn btn-line" id="btn-full" type="button" aria-pressed="false"><svg class="pb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>크게 보기</span></button>
       </div>
       <div class="card offbar">
@@ -1391,7 +1395,7 @@ const DGL = {"s":" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\
 let drawSplash; // 이름을 읽은 뒤 아래 '시작'에서 불러요
 {
   // 버전 = 이 파일을 만든 한국 시각. tools/update_hashes.py가 넣어요 (손으로 고치지 않아요)
-  const BUILD = '26.12.31.10.37';
+  const BUILD = '26.12.31.11.09';
   const ver = `v${BUILD} · 제작 KKAKVIBE`;
   for (const el of document.querySelectorAll('[data-ver]')) el.textContent = ver;
   // 시작 화면: 1초 뒤 저절로, 누르면 바로 넘어감
