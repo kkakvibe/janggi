@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kyHb8exAfTRwDKPGDcBdq6yY5+aL8Orp+Xf3/lNQANE='; style-src 'sha256-awX6I3tWcpn++eBDrikE14cNreky6P9iQKTJXMF42hw='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R0Eci4uVX8Vp4Vr9QbPRfHJ8wSOpO9bohtx3wmcUc3E='; style-src 'sha256-EG0LuIGlguuqKX+iF+E9GRR4zW3d9lc0D5MVHVJLu0U='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -109,10 +109,11 @@ main { max-width: 1080px; margin: 0 auto; padding: 4px clamp(8px, 3vw, 28px) 120
 .pc-in { transition: transform .12s ease; }
 .pc.sel .pc-in, .pc.lift .pc-in { transform: scale(1.12); }
 .pc-shadow { fill: rgba(60, 35, 10, .38); }
-.pc-face { stroke-width: 2.4; }
-.pc.cho .pc-face, .pc.cho .pc-rim { stroke: var(--cho); }
-.pc.han .pc-face, .pc.han .pc-rim { stroke: var(--han); }
-.pc-rim { fill: none; stroke-width: .9; opacity: .55; }
+.pc-face { stroke-width: 1.8; stroke: #6e4420; } /* 나무 기물에 편 색 띠 */
+.pc.cho.ghost .pc-face, .pc.cho .pc-rim { stroke: var(--cho); }
+.pc.han.ghost .pc-face, .pc.han .pc-rim { stroke: var(--han); }
+.pc-rim { fill: none; stroke-width: 3.2; opacity: .95; }
+.pc.ghost .pc-rim { stroke-width: .9; opacity: .55; }
 .pc-txt { font-family: var(--serif); font-weight: 800; text-anchor: middle; dominant-baseline: central; }
 .pc-txt.hg { font-family: var(--sans); font-weight: 800; }
 .pc.cho .pc-txt { fill: var(--cho); }
@@ -286,6 +287,9 @@ select { width: 100%; padding: 9px 10px; border-radius: var(--r-sm); border: 1.5
 /* 캐릭터 */
 .bar-chip.has-av { background: none !important; width: 36px; height: 36px; cursor: pointer; }
 .bar-chip .avatar { display: block; }
+.bar .bar-chip.foe { margin: 0 calc(6*var(--u)) 0 calc(2*var(--u)); cursor: default; }
+.bar-chip.foe .avatar { border-radius: 50%; box-shadow: 0 0 0 2.5px var(--han); }
+.bar[data-side="cho"] .bar-chip.foe .avatar { box-shadow: 0 0 0 2.5px var(--cho); }
 .me-stats h2 { font-size: 20px; margin-bottom: 10px; }
 #me-name { width: 100%; padding: 10px 12px; border-radius: var(--r-sm); border: 1.5px solid var(--line); background: var(--paper-3); font-size: 17px; margin: 4px 0 10px; }
 .me-grp { font-size: 15px; margin: 16px 0 8px; color: var(--ink-2); }
@@ -313,7 +317,7 @@ select { width: 100%; padding: 9px 10px; border-radius: var(--r-sm); border: 1.5
 .pc.cho .ic, .pc.cho .ic-soft { fill: var(--cho); }
 .pc.han .ic, .pc.han .ic-soft { fill: var(--han); }
 .ic-soft { opacity: .5; }
-.ic-w { fill: #fffaf0; }
+.ic-w { fill: #fbe3b8; }
 .ic-l { fill: none; stroke: #fffaf0; stroke-width: 1.7px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
 .pc-lbl { font-family: var(--sans); font-weight: 800; text-anchor: middle; dominant-baseline: central; }
 .pc.cho .pc-lbl { fill: var(--cho); }
@@ -402,7 +406,7 @@ body.kid .log { display: none; }
 .pz-count { font-size: 15px; color: var(--ink-2); }
 .back-mini { margin-bottom: 8px; }
 .mini-pc { flex: none; }
-.mini-pc .pc-face { stroke-width: 2.6; }
+.mini-pc .pc-face { stroke-width: 2; }
 
 /* 캐릭터: 모드 · 스티커 · 리포트 */
 .mode-tag { margin-left: 8px; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: #ece6d9; color: var(--ink-2); vertical-align: 1px; }
@@ -1387,7 +1391,7 @@ const DGL = {"s":" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\
 let drawSplash; // 이름을 읽은 뒤 아래 '시작'에서 불러요
 {
   // 버전 = 이 파일을 만든 한국 시각. tools/update_hashes.py가 넣어요 (손으로 고치지 않아요)
-  const BUILD = '26.12.31.10.16';
+  const BUILD = '26.12.31.10.37';
   const ver = `v${BUILD} · 제작 KKAKVIBE`;
   for (const el of document.querySelectorAll('[data-ver]')) el.textContent = ver;
   // 시작 화면: 1초 뒤 저절로, 누르면 바로 넘어감
@@ -4038,7 +4042,7 @@ const Rules = (() => {
         sv('linearGradient', { id: this.id + 'wood', x1: '0', y1: '0', x2: '1', y2: '1' },
           sv('stop', { offset: '0', 'stop-color': '#ecd29c' }), sv('stop', { offset: '.55', 'stop-color': '#e3c286' }), sv('stop', { offset: '1', 'stop-color': '#d9b377' })),
         sv('radialGradient', { id: this.id + 'face', cx: '.42', cy: '.36', r: '.75' },
-          sv('stop', { offset: '0', 'stop-color': '#fffdf6' }), sv('stop', { offset: '.7', 'stop-color': '#f4ead2' }), sv('stop', { offset: '1', 'stop-color': '#e2d3b0' })),
+          sv('stop', { offset: '0', 'stop-color': '#fbe3b8' }), sv('stop', { offset: '1', 'stop-color': '#ebc185' })),
       );
       for (const [k, col] of Object.entries(ARROW)) {
         defs.append(sv('marker', { id: `${this.id}ah-${k}`, viewBox: '0 0 10 10', refX: '5.5', refY: '5', markerWidth: '3', markerHeight: '3', orient: 'auto' }, sv('path', { d: 'M0,0 L10,5 L0,10 z', fill: col })));
@@ -4946,9 +4950,13 @@ function growTitle() {
     return G.badList;
   }
 
+  // 단계마다 다른 상대 친구. 아이가 고른 친구와 같으면 고미가 대신 나와요. 옷은 단계가 오를수록 자라요
+  const FOES = ['chicken', 'mouse', 'frog', 'sheep', 'pig', 'monkey', 'horse', 'turtle', 'dragon'];
+  function foe() { const a = FOES[G.lv]; return { animal: a === cur().animal ? 'bear' : a, wear: G.lv >> 1, bg: 0 }; }
+  const foeName = () => Profile.ANIMALS.find(a => a.id === foe().animal).name;
   function sideLabel(side) {
     if (S.mode === 'pvp') return side === CHO ? '초' : '한';
-    return side === S.mySide ? cur().name : `AI · ${J.AI_LEVELS[G.lv].name}`;
+    return side === S.mySide ? cur().name : `${foeName()} · ${J.AI_LEVELS[G.lv].name}`;
   }
   // 잡은 기물 칸: 상대 기물 15개를 흐리게 깔아 두고, 잡으면 색을 채워요
   const TRAY = [6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 7, 7, 7, 7, 7]; // 차 포 마 상 사 졸
@@ -5001,8 +5009,9 @@ function growTitle() {
       el.dataset.side = side === CHO ? 'cho' : 'han';
       el.classList.toggle('turn', !G.over && pos.side === side);
       const chip = $('.bar-chip', el);
-      if (S.mode === 'ai' && side === S.mySide) { putAvatar(chip, cur(), 34, G.expr); chip.classList.add('has-av'); chip.title = '내 옷장 열기'; }
-      else { chip.classList.remove('has-av'); delete chip.dataset.av; chip.textContent = side === CHO ? '초' : '한'; chip.title = ''; }
+      if (S.mode === 'ai' && side === S.mySide) { putAvatar(chip, cur(), 34, G.expr); chip.classList.add('has-av'); chip.classList.remove('foe'); chip.title = '내 옷장 열기'; }
+      else if (S.mode === 'ai') { putAvatar(chip, foe(), 34, G.thinking ? 'think' : 'smile'); chip.classList.add('has-av', 'foe'); chip.title = '상대'; }
+      else { chip.classList.remove('has-av', 'foe'); delete chip.dataset.av; chip.textContent = side === CHO ? '초' : '한'; chip.title = ''; }
       $('.bar-name', el).textContent = sideLabel(side);
       const sc = pos.score(side);
       $('.bar-score', el).textContent = (Number.isInteger(sc) ? sc : sc.toFixed(1)) + '점';
@@ -5020,7 +5029,7 @@ function growTitle() {
       const v = G.evalCp / 100;
       const pct = Math.max(6, Math.min(94, 50 + Math.max(-44, Math.min(44, v * 4))));
       $('#eval-fill').style.width = pct + '%';
-      const short = sd => (S.mode === 'pvp' ? (sd === CHO ? '초' : '한') : (sd === S.mySide ? cur().name : 'AI'));
+      const short = sd => (S.mode === 'pvp' ? (sd === CHO ? '초' : '한') : (sd === S.mySide ? cur().name : foeName()));
       $('#eval-text').textContent = Math.abs(v) < 0.3 ? '형세: 비슷해요' : `형세: ${short(v > 0 ? persp : -persp)} 쪽이 약 ${Math.abs(v).toFixed(1)}점 유리`;
     } else ev.hidden = true;
     // 안내줄
@@ -6091,7 +6100,7 @@ function growTitle() {
   // 작은 기물 그림 (목록용)
   function pieceIcon(t, side, size = 40) {
     const svg = sv('svg', { viewBox: '-30 -30 60 60', width: size, height: size, class: 'mini-pc pc ' + (side > 0 ? 'cho' : 'han'), 'aria-hidden': 'true' });
-    svg.append(sv('polygon', { points: oct(27), class: 'pc-face', fill: '#fffaf0' }), sv('polygon', { points: oct(22.5), class: 'pc-rim' }));
+    svg.append(sv('polygon', { points: oct(27), class: 'pc-face', fill: '#f4d29b' }), sv('polygon', { points: oct(22.5), class: 'pc-rim' }));
     if (S.glyph === 'pic') { const ic = picIcon(t); ic.setAttribute('transform', 'translate(0 -1) scale(15)'); svg.append(ic); }
     else svg.append(sv('text', { class: 'pc-txt' + (S.glyph === 'hangul' ? ' hg' : ' hj'), y: 1, 'font-size': 25, text: (S.glyph === 'hangul' ? GLYPH.hangul : GLYPH.hanja)[t][side > 0 ? 0 : 1] }));
     return svg;
