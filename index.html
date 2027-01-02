@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ilpCHf9ZvqyAvrgNoeGJ1OQmPRn5vRCyOhf5j/UYiN0='; style-src 'sha256-e84ZHqoU673urUGqU/500WJ6Vb1ZsunDWEetwP46x0s='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zrKsVGT2SYFJBD1TCKE4mhF9LYDTFrqNkpPY9XUa9yk='; style-src 'sha256-e84ZHqoU673urUGqU/500WJ6Vb1ZsunDWEetwP46x0s='; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -1395,7 +1395,7 @@ const DGL = {"s":" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\
 let drawSplash; // 이름을 읽은 뒤 아래 '시작'에서 불러요
 {
   // 버전 = 이 파일을 만든 한국 시각. tools/update_hashes.py가 넣어요 (손으로 고치지 않아요)
-  const BUILD = '26.12.31.23.21';
+  const BUILD = '27.01.02.09.29';
   const ver = `v${BUILD} · 제작 KKAKVIBE`;
   for (const el of document.querySelectorAll('[data-ver]')) el.textContent = ver;
   // 시작 화면: 1초 뒤 저절로, 누르면 바로 넘어감
@@ -2937,7 +2937,7 @@ const Profile = (() => {
   let seq = 0;
   function newChar(name, animal, color, kid) {
     return { id: 'c' + Date.now().toString(36) + (seq++), name: cleanName(name) || '나', animal: ANIMALS.some(a => a.id === animal) ? animal : 'tiger', color: COLORS.includes(color) ? color : COLORS[3], created: Date.now(), rank: { r: 0, p: 0 }, stats: blankStats(), games: [], badges: {},
-      kid: kid !== false, prefs: null, daily: null, stickers: {}, mini: {}, pawn: { w: 0, l: 0 }, duel: { h: [0, 0], c: [0, 0] }, days: {}, stars: 0, starTotal: 0, stamps: [], bg: 0, gear: '', wear: 0, made: false, open: false, bookWon: false };
+      kid: kid !== false, prefs: null, daily: null, stickers: {}, mini: {}, pawn: { w: 0, l: 0 }, duel: { h: [0, 0], c: [0, 0] }, days: {}, stars: 0, starTotal: 0, stamps: [], titleMax: 0, bg: 0, gear: '', wear: 0, made: false, open: false, bookWon: false };
   }
   // 이름: 제어문자 제거, 앞뒤 공백 정리, 8글자까지 (화면에는 textContent로만 씀)
   function cleanName(s) {
@@ -2973,6 +2973,7 @@ const Profile = (() => {
     o.days = cleanDays(c.days);
     o.stars = int(c.stars, 0, 999, 0); o.starTotal = int(c.starTotal, 0, 1e7, 0);
     if (Array.isArray(c.stamps)) o.stamps = c.stamps.slice(0, 3000).filter(x => x && typeof x === 'object').map(x => ({ t: int(x.t, 0, 4e12, 0), p: int(x.p, 0, 6, 0), ...(x.h === 1 ? { h: 1 } : {}) }));
+    o.titleMax = Number.isInteger(c.titleMax) ? int(c.titleMax, 0, 9, 0) : Math.max(0, ([0, 10, 30, 80, 180].filter(n => o.stamps.length >= n).length - 1) * 2); // 예전 기록: 받은 옷에 맞는 칭호까지
     return o;
   }
   const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -4361,7 +4362,8 @@ const Rules = (() => {
   /* ---------- 캐릭터 그림: 놀자 친구들 (friends/이름-옷번호.webp) + 배경 · 표정 · 소품은 SVG로 겹쳐요 ----------
      옷 그림을 바꿀 때: 같은 파일 이름, 320×320 투명, 얼굴 자리는 그대로 (EYES = 눈 자리) */
   const BGS=[['#FFE7A3','노랑'],['#FFE0C7','살구'],['#FAD4DA','분홍'],['#E5DAF7','보라'],['#CFE3FA','하늘'],['#D4EFD9','연두'],['#ffdda6','해돋이'],['#373661','별밤'],['#ffe5ec','벚꽃길'],['#7656ab','공연장'],['#a2e6ff','바다'],['#d7f0bd','숲속']];
-  const WEAR = ['병 저고리', '마 갑옷', '포 갑옷', '차 갑옷', '황금 갑옷'], WEAR_AT = [0, 10, 30, 80, 180], GEAR_STEP = 10;
+  const WEAR = ['권관의 병 저고리', '현령의 마 갑옷', '군수의 포 갑옷', '부사의 차 갑옷', '수사의 황금 갑옷'], wearAt = i => titleAt()[i * 2], // 옷은 칭호 1·3·5·7·9단계와 함께 열려요
+    GEAR_STEP = 10;
   const MOODS = ['미소', '활짝', '깜짝', '응원', '생각', '휴식', '아쉬움', '신남'];
   const EYES={"bear-1":[[46.4,44.3,8.1,10,"#d1834d"],[74.2,44.1,7.7,9.6,"#ce8550"]],"bear-2":[[46.4,44.3,8.1,10,"#d1834d"],[74.2,44.1,7.7,9.6,"#ce8550"]],"bear-3":[[46.4,44.3,8.1,10,"#d1834d"],[74.2,44.1,7.7,9.6,"#ce8550"]],"bear-4":[[46.4,44.3,8.1,10,"#d1834d"],[74.2,44.1,7.7,9.6,"#ce8550"]],"bear-5":[[46.4,44.3,8.1,10,"#d1834d"],[74.2,44.1,7.7,9.6,"#ce8550"]],"cat-1":[[48,47.1,6.3,8.8,"#fef9f6"],[72.7,47.1,6.3,8.8,"#fff7f0"]],"cat-2":[[48,47.1,6.3,8.8,"#fef9f6"],[72.7,47.1,6.3,8.8,"#fff7f0"]],"cat-3":[[48,47.1,6.3,8.8,"#fef9f6"],[72.7,47.1,6.3,8.8,"#fff7f0"]],"cat-4":[[48,47.1,6.3,8.8,"#fef9f6"],[72.7,47.1,6.3,8.8,"#fff7f0"]],"cat-5":[[48,47.1,6.3,8.8,"#fef9f6"],[72.7,47.1,6.3,8.8,"#fff7f0"]],"chicken-1":[[47.5,49.1,6.6,8.5,"#fff89c"],[72.9,49.1,6.6,8.5,"#f7e186"]],"chicken-2":[[47.5,49.1,6.6,8.5,"#fff89c"],[72.9,49.1,6.6,8.5,"#f7e186"]],"chicken-3":[[47.5,49.1,6.6,8.5,"#fff89c"],[72.9,49.1,6.6,8.5,"#f7e186"]],"chicken-4":[[47.5,49.1,6.6,8.5,"#fff89c"],[72.9,49.1,6.6,8.5,"#f7e186"]],"chicken-5":[[47.5,49.1,6.6,8.5,"#fff89c"],[72.9,49.1,6.6,8.5,"#f7e186"]],"dino-1":[[42.3,42.5,7.4,9.2,"#9fe6d9"],[68.8,42.5,7.4,9.2,"#a7ebdb"]],"dino-2":[[42.3,42.5,7.4,9.2,"#9fe6d9"],[68.8,42.5,7.4,9.2,"#a7ebdb"]],"dino-3":[[42.3,42.5,7.4,9.2,"#9fe6d9"],[68.8,42.5,7.4,9.2,"#a7ebdb"]],"dino-4":[[42.3,42.5,7.4,9.2,"#9fe6d9"],[68.8,42.5,7.4,9.2,"#a7ebdb"]],"dino-5":[[42.3,42.5,7.4,9.2,"#9fe6d9"],[68.8,42.5,7.4,9.2,"#a7ebdb"]],"dog-1":[[47.6,40.1,7.7,10.3,"#fff5e7"],[73.8,40.3,7.7,10,"#fcefe8"]],"dog-2":[[47.6,40.1,7.7,10.3,"#fff5e7"],[73.8,40.3,7.7,10,"#fcefe8"]],"dog-3":[[47.6,40.1,7.7,10.3,"#fff5e7"],[73.8,40.3,7.7,10,"#fcefe8"]],"dog-4":[[47.6,40.1,7.7,10.3,"#fff5e7"],[73.8,40.3,7.7,10,"#fcefe8"]],"dog-5":[[47.6,40.1,7.7,10.3,"#fff5e7"],[73.8,40.3,7.7,10,"#fcefe8"]],"dragon-1":[[47.8,52.4,6.6,8.5,"#a0e1cb"],[71.8,52.4,6.6,8.5,"#adebd8"]],"dragon-2":[[47.8,52.4,6.6,8.5,"#a0e1cb"],[71.8,52.4,6.6,8.5,"#adebd8"]],"dragon-3":[[47.8,52.4,6.6,8.5,"#a0e1cb"],[71.8,52.4,6.6,8.5,"#adebd8"]],"dragon-4":[[47.8,52.4,6.6,8.5,"#a0e1cb"],[71.8,52.4,6.6,8.5,"#adebd8"]],"dragon-5":[[47.8,52.4,6.6,8.5,"#a0e1cb"],[71.8,52.4,6.6,8.5,"#adebd8"]],"frog-1":[[39.5,19.3,7.7,9.2,"#e0e475"],[80.5,19.3,7.7,9.2,"#dce46d"]],"frog-2":[[39.5,19.3,7.7,9.2,"#e0e475"],[80.5,19.3,7.7,9.2,"#dce46d"]],"frog-3":[[39.5,19.3,7.7,9.2,"#e0e475"],[80.5,19.3,7.7,9.2,"#dce46d"]],"frog-4":[[39.5,19.3,7.7,9.2,"#e0e475"],[80.5,19.3,7.7,9.2,"#dce46d"]],"frog-5":[[39.5,19.3,7.7,9.2,"#e0e475"],[80.5,19.3,7.7,9.2,"#dce46d"]],"horse-1":[[52.6,50.6,6.6,8.5,"#eca561"],[78.4,50.6,6.6,8.5,"#f9ab68"]],"horse-2":[[52.6,50.6,6.6,8.5,"#eca561"],[78.4,50.6,6.6,8.5,"#f9ab68"]],"horse-3":[[52.6,50.6,6.6,8.5,"#eca561"],[78.4,50.6,6.6,8.5,"#f9ab68"]],"horse-4":[[52.6,50.6,6.6,8.5,"#eca561"],[78.4,50.6,6.6,8.5,"#f9ab68"]],"horse-5":[[52.6,50.6,6.6,8.5,"#eca561"],[78.4,50.6,6.6,8.5,"#f9ab68"]],"monkey-1":[[48.4,47.6,7,9.2,"#fff9e5"],[73.1,47.6,7,9.2,"#ffe9d5"]],"monkey-2":[[48.4,47.6,7,9.2,"#fff9e5"],[73.1,47.6,7,9.2,"#ffe9d5"]],"monkey-3":[[48.4,47.6,7,9.2,"#fff9e5"],[73.1,47.6,7,9.2,"#ffe9d5"]],"monkey-4":[[48.4,47.6,7,9.2,"#fff9e5"],[73.1,47.6,7,9.2,"#ffe9d5"]],"monkey-5":[[48.4,47.6,7,9.2,"#fff9e5"],[73.1,47.6,7,9.2,"#ffe9d5"]],"mouse-1":[[48.2,49.5,7.4,9.2,"#e1cfce"],[72.4,49.5,7,9.2,"#e9d5d5"]],"mouse-2":[[48.2,49.5,7.4,9.2,"#e1cfce"],[72.4,49.5,7,9.2,"#e9d5d5"]],"mouse-3":[[48.2,49.5,7.4,9.2,"#e1cfce"],[72.4,49.5,7,9.2,"#e9d5d5"]],"mouse-4":[[48.2,49.5,7.4,9.2,"#e1cfce"],[72.4,49.5,7,9.2,"#e9d5d5"]],"mouse-5":[[48.2,49.5,7.4,9.2,"#e1cfce"],[72.4,49.5,7,9.2,"#e9d5d5"]],"ox-1":[[48.2,49.9,6.6,8.5,"#fffaf1"],[72.9,49.9,6.6,8.5,"#fdf1e5"]],"ox-2":[[48.2,49.9,6.6,8.5,"#fffaf1"],[72.9,49.9,6.6,8.5,"#fdf1e5"]],"ox-3":[[48.2,49.9,6.6,8.5,"#fffaf1"],[72.9,49.9,6.6,8.5,"#fdf1e5"]],"ox-4":[[48.2,49.9,6.6,8.5,"#fffaf1"],[72.9,49.9,6.6,8.5,"#fdf1e5"]],"ox-5":[[48.2,49.9,6.6,8.5,"#fffaf1"],[72.9,49.9,6.6,8.5,"#fdf1e5"]],"penguin-1":[[44.1,40.6,7.4,9.2,"#f8f4ee"],[77.7,40.6,6.6,9.2,"#fffffb"]],"penguin-2":[[44.1,40.6,7.4,9.2,"#f8f4ee"],[77.7,40.6,6.6,9.2,"#fffffb"]],"penguin-3":[[44.1,40.6,7.4,9.2,"#f8f4ee"],[77.7,40.6,6.6,9.2,"#fffffb"]],"penguin-4":[[44.1,40.6,7.4,9.2,"#f8f4ee"],[77.7,40.6,6.6,9.2,"#fffffb"]],"penguin-5":[[44.1,40.6,7.4,9.2,"#f8f4ee"],[77.7,40.6,6.6,9.2,"#fffffb"]],"pig-1":[[46.2,39.7,7.7,9.6,"#f9cfc9"],[75.5,39.7,7.4,9.6,"#ffd4cf"]],"pig-2":[[46.2,39.7,7.7,9.6,"#f9cfc9"],[75.5,39.7,7.4,9.6,"#ffd4cf"]],"pig-3":[[46.2,39.7,7.7,9.6,"#f9cfc9"],[75.5,39.7,7.4,9.6,"#ffd4cf"]],"pig-4":[[46.2,39.7,7.7,9.6,"#f9cfc9"],[75.5,39.7,7.4,9.6,"#ffd4cf"]],"pig-5":[[46.2,39.7,7.7,9.6,"#f9cfc9"],[75.5,39.7,7.4,9.6,"#ffd4cf"]],"rabbit-1":[[47.5,55.2,6.6,8.8,"#faf1ed"],[72.2,55.2,6.6,8.8,"#faf2eb"]],"rabbit-2":[[47.5,55.2,6.6,8.8,"#faf1ed"],[72.2,55.2,6.6,8.8,"#faf2eb"]],"rabbit-3":[[47.5,55.2,6.6,8.8,"#faf1ed"],[72.2,55.2,6.6,8.8,"#faf2eb"]],"rabbit-4":[[47.5,55.2,6.6,8.8,"#faf1ed"],[72.2,55.2,6.6,8.8,"#faf2eb"]],"rabbit-5":[[47.5,55.2,6.6,8.8,"#faf1ed"],[72.2,55.2,6.6,8.8,"#faf2eb"]],"sheep-1":[[49.3,48.6,6.6,8.8,"#f5e4ce"],[72,48.6,6.3,8.8,"#ffeed5"]],"sheep-2":[[49.3,48.6,6.6,8.8,"#f5e4ce"],[72,48.6,6.3,8.8,"#ffeed5"]],"sheep-3":[[49.3,48.6,6.6,8.8,"#f5e4ce"],[72,48.6,6.3,8.8,"#ffeed5"]],"sheep-4":[[49.3,48.6,6.6,8.8,"#f5e4ce"],[72,48.6,6.3,8.8,"#ffeed5"]],"sheep-5":[[49.3,48.6,6.6,8.8,"#f5e4ce"],[72,48.6,6.3,8.8,"#ffeed5"]],"snake-1":[[45.8,39.5,7.7,10,"#e5abe8"],[75.3,39.5,7.7,10,"#e9adf3"]],"snake-2":[[45.8,39.5,7.7,10,"#e5abe8"],[75.3,39.5,7.7,10,"#e9adf3"]],"snake-3":[[45.8,39.5,7.7,10,"#e5abe8"],[75.3,39.5,7.7,10,"#e9adf3"]],"snake-4":[[45.8,39.5,7.7,10,"#e5abe8"],[75.3,39.5,7.7,10,"#e9adf3"]],"snake-5":[[45.8,39.5,7.7,10,"#e5abe8"],[75.3,39.5,7.7,10,"#e9adf3"]],"tiger-1":[[46.9,44.5,7.7,9.6,"#faa852"],[73.3,44.5,7.4,9.6,"#faad57"]],"tiger-2":[[46.9,44.5,7.7,9.6,"#faa852"],[73.3,44.5,7.4,9.6,"#faad57"]],"tiger-3":[[46.9,44.5,7.7,9.6,"#faa852"],[73.3,44.5,7.4,9.6,"#faad57"]],"tiger-4":[[46.9,44.5,7.7,9.6,"#faa852"],[73.3,44.5,7.4,9.6,"#faad57"]],"tiger-5":[[46.9,44.5,7.7,9.6,"#faa852"],[73.3,44.5,7.4,9.6,"#faad57"]],"turtle-1":[[46.2,39.9,7,9.2,"#e7e57f"],[75.7,39.9,7,9.2,"#ebea80"]],"turtle-2":[[46.2,39.9,7,9.2,"#e7e57f"],[75.7,39.9,7,9.2,"#ebea80"]],"turtle-3":[[46.2,39.9,7,9.2,"#e7e57f"],[75.7,39.9,7,9.2,"#ebea80"]],"turtle-4":[[46.2,39.9,7,9.2,"#e7e57f"],[75.7,39.9,7,9.2,"#ebea80"]],"turtle-5":[[46.2,39.9,7,9.2,"#e7e57f"],[75.7,39.9,7,9.2,"#ebea80"]]};
   const sparkle=(x,y,r=5,c='#ffce40')=>`<path transform="translate(${x} ${y}) scale(${r/5})" d="M0 -6Q1 -1 5 0Q1 1 0 6Q-1 1 -5 0Q-1 -1 0 -6" fill="${c}" stroke="#fff" stroke-width="1"/>`;
@@ -4425,7 +4427,7 @@ const Rules = (() => {
   const badgeN = c => Object.keys(c.badges).length;
   // 성인 모드는 도장이 없어서 모두 열어 둬요
   const friendOpen = (c, a) => c.open || !c.kid || c.stamps.length >= a.need || c.animal === a.id;
-  const wearOpen = (c, i) => !c.kid || c.stamps.length >= WEAR_AT[i] || c.wear === i;
+  const wearOpen = (c, i) => !c.kid || titleMaxOf(c) >= i * 2 || c.wear === i;
   const gearOpen = (c, i) => !c.kid || badgeN(c) >= (i + 1) * GEAR_STEP || c.gear === Profile.GEAR[i][0];
   const openCount = c => Profile.ANIMALS.filter(a => friendOpen(c, a)).length + WEAR.filter((x, i) => wearOpen(c, i)).length + Profile.GEAR.filter((x, i) => gearOpen(c, i)).length;
   const CRY = { tiger: '어흥', rabbit: '깡충', bear: '쿵쿵', cat: '야옹', dog: '멍멍', mouse: '찍찍', ox: '음매', dragon: '휘리릭', snake: '스르륵', horse: '다그닥', sheep: '폭신폭신', monkey: '우끼끼', chicken: '꼬끼오', pig: '꿀꿀', frog: '개굴', dino: '크앙', penguin: '뒤뚱뒤뚱', turtle: '느릿느릿' };
@@ -4440,18 +4442,18 @@ const Rules = (() => {
     const close = () => { cover(box, false); $('#hd-av').focus({ preventScroll: true }); };
     function draw(top = 0) {
       const gi = Profile.GEAR.findIndex(g => g[0] === d.gear), who = { ...c, ...d };
-      const lack = !wearOpen(c, d.wear) ? `도장 ${WEAR_AT[d.wear]}개 필요` : gi >= 0 && !gearOpen(c, gi) ? `배지 ${(gi + 1) * GEAR_STEP}개 필요` : '';
+      const lack = !wearOpen(c, d.wear) ? `도장 ${wearAt(d.wear)}개 필요` : gi >= 0 && !gearOpen(c, gi) ? `배지 ${(gi + 1) * GEAR_STEP}개 필요` : '';
       const pv = $('#wd-face'); clear(pv); pv.append(avatar(who, 120, mood), h('span', null, '표정 바꾸기'));
       $('#wd-name').textContent = `${nick(who)} · ${WEAR[d.wear]}`;
-      const t = titleOf(n);
+      const t = titleMaxOf(c);
       $('#wd-title').textContent = c.kid ? `${TITLES[t]} · 도장 ${n}개` : `${rankName(c.rank.r)}`;
       $('#wd-next').textContent = !c.kid ? '' : t + 1 < TITLES.length ? `다음 칭호까지 도장 ${titleAt()[t + 1] - n}개` : '가장 높은 칭호예요!';
       $('#wd-say').textContent = `${CRY[d.animal]}! ${SAY[mood]}`;
       for (const b of document.querySelectorAll('[data-wd]')) b.setAttribute('aria-pressed', String(b.dataset.wd === tab));
-      $('#wd-hint').textContent = lack ? `미리 보기 · ${lack}해요` : !c.kid ? '마음에 드는 걸로 골라요' : { animal: '함께 둘 친구를 골라요', wear: `도장 ${WEAR_AT.slice(1).join('·')}개에 새 옷이 열려요`, gear: `배지 ${GEAR_STEP}개마다 소품이 하나씩 열려요`, bg: '좋아하는 배경을 골라요' }[tab];
+      $('#wd-hint').textContent = lack ? `미리 보기 · ${lack}해요` : !c.kid ? '마음에 드는 걸로 골라요' : { animal: '함께 둘 친구를 골라요', wear: `도장 ${[1, 2, 3, 4].map(wearAt).join('·')}개에 새 옷이 열려요`, gear: `배지 ${GEAR_STEP}개마다 소품이 하나씩 열려요`, bg: '좋아하는 배경을 골라요' }[tab];
       const g = $('#wd-grid'), set = (k, v) => () => { d[k] = v; draw(g.scrollTop); const on = $('[aria-pressed="true"]', g); if (on) on.focus({ preventScroll: true }); }; clear(g); g.dataset.tab = tab;
       if (tab === 'animal') for (const a of Profile.ANIMALS) g.append(tile(d.animal === a.id, avatar({ ...who, animal: a.id, gear: '' }, 72), a.name, friendOpen(c, a) ? '' : `도장 ${a.need}개`, set('animal', a.id), true));
-      if (tab === 'wear') WEAR.forEach((x, i) => g.append(tile(d.wear === i, avatar({ ...who, wear: i, gear: '' }, 72), x, wearOpen(c, i) ? '' : `도장 ${WEAR_AT[i]}개`, set('wear', i))));
+      if (tab === 'wear') WEAR.forEach((x, i) => g.append(tile(d.wear === i, avatar({ ...who, wear: i, gear: '' }, 72), x, wearOpen(c, i) ? '' : `도장 ${wearAt(i)}개`, set('wear', i))));
       if (tab === 'gear') [['', '없음'], ...Profile.GEAR].forEach(([k, x], i) => g.append(tile(d.gear === k, avatar({ ...who, gear: k }, 72), x, !i || gearOpen(c, i - 1) ? '' : `배지 ${i * GEAR_STEP}개`, set('gear', k))));
       if (tab === 'bg') BGS.forEach(([, x], i) => g.append(tile(d.bg === i, avatar({ ...who, bg: i }, 72), x, '', set('bg', i))));
       g.scrollTop = top;
@@ -4545,17 +4547,18 @@ const TITLES = ['권관', '현감', '현령', '만호', '군수', '우후', '부
   const TSPD = [[0, 3, 5, 10, 15, 25, 40, 60, 90, 125], [0, 5, 10, 20, 30, 50, 80, 120, 180, 250], [0, 10, 20, 40, 60, 100, 160, 240, 360, 500]];
   const titleAt = () => TSPD[S.tspd];
   const titleOf = n => titleAt().filter(t => n >= t).length - 1;
+  const titleMaxOf = c => Math.max(c.titleMax || 0, titleOf(c.stamps.length)); // 받은 칭호는 내려가지 않아요
   const stampRate = () => S.stampRate || 5;
   // quiet: 결과 창에서 보여 주니 아래 알림은 띄우지 않아요
   function giveStars(n, why, quiet) {
     const c = cur(); if (!c.kid || n < 0) return null;
     c.stars += n; c.starTotal += n;
-    let got = 0; const t0 = titleOf(c.stamps.length);
+    let got = 0; const t0 = titleMaxOf(c);
     while (c.stars >= stampRate()) { c.stars -= stampRate(); c.stamps.push({ t: Date.now(), ...nextFriend(c) }); got++; }
-    const t1 = titleOf(c.stamps.length);
+    const t1 = titleMaxOf(c);
     saveChars(); paintStars();
     if (!quiet) celebrate([{ why, n, got, st: got && c.stamps[c.stamps.length - 1], at: c.stamps.length }]);
-    const n1 = c.stamps.length, hit = x => x > n1 - got && x <= n1, wi = WEAR_AT.findIndex(hit);
+    const n1 = c.stamps.length, hit = x => x > n1 - got && x <= n1, wi = WEAR.findIndex((x, i) => i * 2 > t0 && hit(wearAt(i)));
     const news = [...Profile.ANIMALS.filter(a => !c.open && hit(a.need)).map(a => ({ kind: 'friend', name: a.name, art: avatar({ ...c, animal: a.id, gear: '' }, 200, 'happy') })),
       wi > 0 && { kind: 'outfit', name: WEAR[wi], art: avatar({ ...c, wear: wi, gear: '' }, 200, 'happy') }, t1 > t0 && { kind: 'title', name: TITLES[t1], art: avatar(c, 170, 'happy') }].filter(Boolean);
     if (news.length) { gift(news); paintAvDot(); }
@@ -4729,7 +4732,7 @@ const TITLES = ['권관', '현감', '현령', '만호', '군수', '우후', '부
     ({ board: paintStampBoard, friend: paintFriends, badge: Me.paintBadges })[stView]();
   }
   function paintStampBoard() {
-    const c = cur(), host = $('#st-board'), rate = stampRate(), PER = 30, n = c.stamps.length, t = titleOf(n); clear(host);
+    const c = cur(), host = $('#st-board'), rate = stampRate(), PER = 30, n = c.stamps.length, t = titleMaxOf(c); clear(host);
     const pages = Math.max(1, Math.ceil(n / PER)), page = stPage < 0 || stPage >= pages ? pages - 1 : stPage, base = page * PER;
     host.append(h('details', { class: 'card st-fold road' }, h('summary', null, `${TITLES[t]} · ${t + 1 < TITLES.length ? `다음 칭호까지 도장 ${titleAt()[t + 1] - n}개` : '칭호를 다 모았어요!'}`),
       h('ol', { class: 'st-road' }, TITLES.map((x, i) => h('li', { class: i === t ? 'now' : null }, h('span', null, `${i <= t ? '✓' : '○'} ${x}`, TNOTE[x] ? h('small', { class: 'tnote' }, TNOTE[x]) : null), h('span', null, i ? `도장 ${titleAt()[i]}개` : '처음부터')))), h('small', { class: 'tnote' }, '조선의 원님과 수군 장수 이름이에요. 실제 승진 순서와는 달라요.')));
@@ -5571,8 +5574,8 @@ function growTitle() {
     seg($('#set-stamp'), [[5, '5개'], [10, '10개'], [15, '15개'], [20, '20개']], S.stampRate, v => { S.stampRate = v; saveSettings(); if (cur().stars >= v) giveStars(0, '별 기준이 바뀌었어요'); refresh(); paintStars(); });
     for (const k of ['sfx', 'taps', 'celebrate', 'intro', 'lessMotion']) seg($('#set-' + k), [[true, '켜기'], [false, '끄기']], S[k], v => { S[k] = v; applySound(); saveSettings(); refresh(); if (v && k !== 'lessMotion') Sound.play(k === 'celebrate' ? 'win' : 'cap'); });
     for (const g of document.querySelectorAll('.p-card[data-kid]')) g.hidden = !kidMode();
-    seg($('#set-tspd'), [[0, '빨리'], [1, '보통'], [2, '천천히']], S.tspd, v => { S.tspd = v; saveSettings(); refresh(); });
-    $('#tspd-note').textContent = `지금 ${TITLES[titleOf(cur().stamps.length)]} · 도장 ${titleAt().slice(1).join(', ')}개에서 새 칭호를 받아요. 받은 칭호는 내려가지 않아요`;
+    seg($('#set-tspd'), [[0, '빨리'], [1, '보통'], [2, '천천히']], S.tspd, v => { cur().titleMax = titleMaxOf(cur()); saveChars(); S.tspd = v; saveSettings(); refresh(); });
+    $('#tspd-note').textContent = `지금 ${TITLES[titleMaxOf(cur())]} · 도장 ${titleAt().slice(1).join(', ')}개에서 새 칭호를 받아요. 받은 칭호는 내려가지 않아요`;
     seg($('#set-pin'), [[false, '곱셈 문제'], [true, 'PIN 4자리']], !!Gate.pin(), async v => { if (v === !!Gate.pin() && !v) return; if (await Gate.ask('', false, true)) { if (v) await Gate.setPin(); else Gate.dropPin(); } refresh(); });
     // 사람
     const c = cur(), pp = $('#set-people'); clear(pp);
